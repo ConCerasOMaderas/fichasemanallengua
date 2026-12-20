@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha semanal de lengua</title>
+<meta name="claude:search" content="Generador de fichas de lengua para 2.º de Primaria, en A4 vertical a doble cara: por una cara una lectura en letra ligada y por la otra preguntas de comprensión literal, inferencial y crítica, tipo test o abiertas, y dos o tres actividades de lengua a elegir (separar palabras, mayúsculas, ordenar oraciones, ortografía, gramática, vocabulario, sílabas). Tiene un nivel de atención a la diversidad que inventa textos solo con las letras que se marquen, en el orden de la cartilla. Se descarga en PDF con solucionario.">
+<meta name="author" content="Elena Velasco Fernández de Bobadilla (Con Ceras o Maderas)">
+<meta name="license" content="CC BY-NC-SA 4.0">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&family=Playwrite+ES:wght@300;400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálido, de aula, claro para niños de 7 años.
+   IDEA: el cuadernillo semanal de lengua a doble cara; la página ES la hoja.
+   PICTURE: las dos caras A4, lectura en letra ligada y, detrás, comprensión y actividades.
+   COLOUR and TYPE: papel blanco con acentos de cera; Playwrite ES (ligada) para el alumnado, Andika para mayúsculas y números, Fredoka/Nunito en la interfaz.
+   LAYOUT: opciones en tarjetas, acciones, y las dos hojas una junto a otra. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#1c1a17);--ink:light-dark(#22201c,#efe9df);--mute:light-dark(#6b6459,#b3aa9c);--card:light-dark(#fffdf8,#28251f);--line:light-dark(#ddd3c2,#433d33);--acc:#2f6fdf}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.ui{max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 12px}
+.ui h1{font-size:clamp(28px,4vw,40px)}
+.ui p.lead{margin:6px 0 14px;color:var(--mute);max-width:72ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px 14px;border-top:5px solid var(--k)}
+.card h3{font:600 19px Fredoka,sans-serif;margin:0 0 6px}
+.opt{display:grid;grid-template-columns:8em 1fr;align-items:center;gap:8px;padding:5px 0}
+.opt b{font-size:14px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:inline-flex;align-items:center;min-height:40px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;font-size:15px;cursor:pointer;white-space:nowrap}
+.seg.big span{min-height:46px;font-size:16px;padding:0 18px}
+.seg input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+select{font:600 16px Nunito,sans-serif;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;width:100%}
+select:focus-visible,.ib:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.ib{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer;flex:none}
+.sel{display:flex;gap:8px;align-items:center}
+.letters{display:flex;flex-wrap:wrap;gap:6px}
+.letters label{position:relative}
+.letters input{position:absolute;opacity:0;inset:0}
+.letters span{display:inline-grid;place-items:center;min-width:44px;min-height:44px;padding:0 8px;border-radius:10px;border:1.5px solid var(--line);font:700 17px Andika,sans-serif;cursor:pointer}
+.letters input:checked+span{background:#2f9a5a;color:#fff;border-color:#2f9a5a}
+.letters input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.letters .vw{background:#2f9a5a22;border-style:dashed;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn{min-height:46px;padding:0 20px;border-radius:12px;border:0;font:700 16px Nunito,sans-serif;cursor:pointer;background:var(--acc);color:#fff}
+.btn.dk{background:var(--ink);color:var(--bg)}
+.btn.sec{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.btn:disabled{opacity:.6;cursor:progress}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.wkin{display:flex;align-items:center;gap:10px;font-weight:700;flex:1 1 360px;max-width:520px}.wkin input{flex:1;font:600 16px Nunito,sans-serif;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px}.wkin input:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.msg{font-weight:700;color:var(--acc);min-height:1.5em;margin:6px 0 0}
+.hint{font-size:14px;color:var(--mute);margin:4px 0 0;max-width:90ch}
+[hidden]{display:none!important}
+@media(max-width:600px){.opt{grid-template-columns:1fr;gap:4px}.acts .btn{flex:1 1 40%}}
+</style>
+<section class="ui noprint">
+  <h1>Ficha semanal de lengua</h1>
+  <p class="lead">A4 a doble cara. Por una cara, la lectura en letra ligada. Por la otra, la comprensión lectora y dos o tres actividades de lengua que eliges cada semana.</p>
+  <div class="seg big" role="radiogroup" aria-label="Nivel">
+    <label><input type="radio" name="lv" value="2" checked><span>2.º</span></label>
+    <label><input type="radio" name="lv" value="ad"><span>Atención a la diversidad</span></label>
+  </div>
+
+  <div class="cards" id="p2">
+    <div class="card" style="--k:#2f6fdf">
+      <h3>Lectura y comprensión</h3>
+      <div class="opt"><b>Texto</b><div class="sel"><select id="tx" aria-label="Texto de la semana"></select></div></div>
+      <div class="opt"><b>Literales</b><div class="seg"><label><input type="radio" name="ql" value="t" checked><span>Tipo test</span></label><label><input type="radio" name="ql" value="a"><span>Abiertas</span></label></div></div>
+      <div class="opt"><b>Inferenciales</b><div class="seg"><label><input type="radio" name="qi" value="t" checked><span>Tipo test</span></label><label><input type="radio" name="qi" value="a"><span>Abiertas</span></label></div></div>
+      <div class="opt"><b>Preguntas</b><div><button class="btn sec sm" id="b-q">↻ Otras preguntas</button></div></div>
+      <p class="hint">Dos literales, dos inferenciales y una crítica (siempre abierta). La crítica lleva dos carriles.</p>
+    </div>
+    <div class="card" style="--k:#e39b00">
+      <h3>Actividades de lengua</h3>
+      <div class="opt"><b>Actividad A</b><div class="sel"><select id="a0" aria-label="Actividad A"></select><button class="ib" data-ra="0" aria-label="Otra versión de la actividad A">↻</button></div></div>
+      <div class="opt"><b>Actividad B</b><div class="sel"><select id="a1" aria-label="Actividad B"></select><button class="ib" data-ra="1" aria-label="Otra versión de la actividad B">↻</button></div></div>
+      <div class="opt"><b>Actividad C</b><div class="sel"><select id="a2" aria-label="Actividad C"></select><button class="ib" data-ra="2" aria-label="Otra versión de la actividad C">↻</button></div></div>
+      <p class="hint">Separar oraciones, mayúsculas, ordenar, orden alfabético y nombres propios usan frases y palabras del texto de la semana. Con dos actividades, cada una tiene más ejercicios.</p>
+    </div>
+  </div>
+
+  <div class="cards" id="pad" hidden>
+    <div class="card" style="--k:#2f9a5a">
+      <h3>Letras que ya conocen</h3>
+      <div class="letters" id="lets"></div>
+      <div class="acts" style="margin-top:10px"><button class="btn sec sm" id="b-none">Quitar todas</button><button class="btn sec sm" id="b-all">Marcar todas</button></div>
+      <p class="hint">Las vocales van siempre. Están en el orden de la cartilla de Anaya. Cada vez que pulsas «Texto nuevo» sale otra historia, usando solo estas letras.</p>
+    </div>
+    <div class="card" style="--k:#8a4fbf">
+      <h3>Texto y actividades</h3>
+      <div class="opt"><b>Frases</b><div class="seg"><label><input type="radio" name="nf" value="4"><span>4</span></label><label><input type="radio" name="nf" value="6" checked><span>6</span></label><label><input type="radio" name="nf" value="8"><span>8</span></label></div></div>
+      <div class="opt"><b>Letra del texto</b><div class="seg"><label><input type="radio" name="fz" value="1" checked><span>Grande</span></label><label><input type="radio" name="fz" value="2"><span>Muy grande</span></label></div></div>
+      <div class="opt"><b>Carril</b><div class="seg"><label><input type="radio" name="cr" value="5"><span>5 mm</span></label><label><input type="radio" name="cr" value="6" checked><span>6 mm</span></label></div></div>
+      <div class="opt"><b>Preguntas</b><div class="seg"><label><input type="radio" name="qq" value="1" checked><span>Sí, tipo test</span></label><label><input type="radio" name="qq" value="0"><span>Sin preguntas</span></label></div></div>
+      <div class="opt"><b>Actividad A</b><div class="sel"><select id="d0" aria-label="Actividad A"></select><button class="ib" data-rd="0" aria-label="Otra versión de la actividad A">↻</button></div></div>
+      <div class="opt"><b>Actividad B</b><div class="sel"><select id="d1" aria-label="Actividad B"></select><button class="ib" data-rd="1" aria-label="Otra versión de la actividad B">↻</button></div></div>
+      <div class="opt"><b>Actividad C</b><div class="sel"><select id="d2" aria-label="Actividad C"></select><button class="ib" data-rd="2" aria-label="Otra versión de la actividad C">↻</button></div></div>
+      <div class="acts"><button class="btn" id="b-txt" style="background:#2f9a5a">Texto nuevo</button></div>
+    </div>
+  </div>
+
+  <div class="acts">
+    <label class="wkin"><span>Semana</span><input id="i-week" type="text" placeholder="del 11 al 15 de enero" autocomplete="off"></label>
+    <div class="seg" aria-label="Letra de la lectura"><label><input type="radio" name="lt" value="l" checked><span>Letra ligada</span></label><label><input type="radio" name="lt" value="i"><span>Imprenta</span></label></div>
+  </div>
+  <div class="acts">
+    <button class="btn dk" id="b-pdf">Descargar PDF</button>
+    <button class="btn sec" id="b-print">Imprimir</button>
+    <label class="chk"><input type="checkbox" id="c-solpdf" checked> Con soluciones</label>
+    <label class="chk"><input type="checkbox" id="c-sol"> Ver soluciones</label>
+  </div>
+  <p class="msg" id="msg" role="status"></p>
+  <p class="hint">El título, la lectura, los enunciados y las preguntas se pueden cambiar tocándolos en la hoja. El PDF sale en A4 vertical: hoja 1 la lectura y hoja 2 la comprensión (imprime a doble cara, girando por el borde largo) y, si lo marcas, tus dos hojas corregidas al final.</p>
+</section>
+
+<style>
+.sheets{max-width:1240px;margin:0 auto;padding:8px max(4vw,16px) 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px}
+.sheets>section>h2{font-size:18px;color:var(--mute);margin:0 0 8px;font-family:Nunito,sans-serif;font-weight:700}
+.fit{position:relative}
+.sheet{width:210mm;height:296mm;padding:8mm 10mm;background:#fff;color:#1b1a17;transform-origin:top left;box-shadow:0 2px 0 #0000000d,0 12px 36px #00000024;border-radius:4px;display:flex;flex-direction:column;gap:3mm;overflow:hidden;font-family:Andika,Nunito,sans-serif}
+.sheet.cap{box-shadow:none;border-radius:0}
+.head{display:grid;grid-template-columns:auto 1fr 26mm;grid-template-rows:auto auto;column-gap:4mm;row-gap:1.5mm;align-items:end;flex:none}
+.head h2{font-family:Andika,sans-serif;font-weight:700;font-size:17pt;white-space:nowrap;grid-row:1;grid-column:1;color:#1b1a17}
+.head .tag{grid-row:2;grid-column:1}.head .fw{grid-row:2;grid-column:2/4}
+.fld{display:flex;align-items:flex-end;gap:2mm;font-size:12pt}
+.fld i{font-style:normal;white-space:nowrap}
+.fld u{flex:1;border-bottom:.4mm solid #1b1a17;height:6mm;text-decoration:none;font-size:11.5pt;padding-left:2mm;white-space:nowrap;overflow:hidden;line-height:6mm}
+.tag{display:none;font:700 10pt Andika,sans-serif;color:#d8452b;border:.4mm solid #d8452b;border-radius:2mm;padding:.3mm 2mm;white-space:nowrap;justify-self:start}
+.show-sol .tag{display:inline-block}
+.foot{display:flex;justify-content:flex-end;font-size:8pt;color:#9a9284;flex:none;margin-top:auto}
+.cv{font-family:'Playwrite ES',cursive;font-weight:400}
+.cv .pr,.pr{font-family:Andika,sans-serif;font-style:normal;font-size:1.06em;font-weight:400}
+.imp .rd{font-family:Andika,sans-serif}
+[contenteditable]{outline:none;border-radius:1mm}[contenteditable]:focus{background:#fff6d6}
+.z{visibility:hidden;color:#d8452b;font-weight:700}
+.show-sol .z{visibility:visible}
+.nm{display:inline-grid;place-items:center;width:6.5mm;height:6.5mm;border:.4mm solid #1b1a17;border-radius:50%;font:700 10.5pt Andika,sans-serif;flex:none;margin-right:2mm}
+/* cara 1 */
+.tt{font-family:'Playwrite ES',cursive;font-size:20pt;text-align:center;margin:2mm 0 1mm;line-height:1.6;font-weight:400}
+.txt{font-size:14pt;line-height:2.05;text-align:left;hyphens:none}
+.txt p{margin:0 0 1mm;text-indent:8mm}
+.leido{display:flex;align-items:center;gap:3mm;font-size:11pt;flex:none}
+.leido span{width:7mm;height:7mm;border:.4mm solid #1b1a17;border-radius:50%;display:inline-block}
+.dib{flex:1 1 auto;min-height:0;border:.4mm dashed #8d8577;border-radius:3mm;padding:2mm 3mm;font-size:11pt;color:#1b1a17;overflow:hidden}
+.sheet.ad .txt{font-size:var(--tz,22pt);line-height:2.3}
+.sheet.ad .txt p{text-indent:0;margin:0 0 2mm}
+.sheet.ad .tt{font-size:24pt}
+/* cara 2 */
+.blk{border:.6mm solid var(--c,#1b1a17);border-radius:3.5mm;padding:1.7mm 3.5mm 2mm;display:flex;flex-direction:column;gap:1.3mm;overflow:hidden;position:relative}
+.blk>*{flex-shrink:0}
+.blk>.bt{font:700 12.5pt Andika,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:2mm}
+.blk .rg{border:0;background:#fff;color:#1b1a17;border-radius:999px;width:26px;height:26px;font-size:15px;line-height:1;cursor:pointer;box-shadow:0 0 0 1px #0002;flex:none}
+.q{display:flex;align-items:flex-start;gap:0}
+.qb{flex:1;display:flex;flex-direction:column;gap:.7mm}
+.qt{font-size:12pt;line-height:1.55}
+.ins{font-size:11pt;color:#1b1a17;margin:-.5mm 0 .5mm}
+.sheet.ad .ins{font-size:14pt}
+.qk{font:400 8pt Andika,sans-serif;margin-left:2mm}
+.opts{display:flex;flex-wrap:wrap;gap:.8mm 4mm;font-size:11.5pt;line-height:1.45}
+.opts .o{display:inline-flex;align-items:baseline;gap:1.2mm;padding:.2mm 2mm;border:.3mm solid transparent;border-radius:4mm}
+.opts .o b{font:700 10pt Andika,sans-serif}
+.show-sol .opts .o.ok{border-color:#d8452b;color:#d8452b;background:#fde4dc}
+.acts2{flex:1;display:flex;flex-direction:column;gap:2mm;min-height:0}
+.acts2>.blk{flex:1 1 auto;min-height:0}
+.en{display:flex;align-items:flex-start;font-size:12pt;line-height:1.45}
+.en .et{flex:1}
+.blk>.en{padding-right:7mm}
+/* pauta */
+.pa{display:flex;flex:none;position:relative}
+.pa+.pa{margin-top:var(--c,4mm)}
+.qbox{border:.5mm solid #2f9a5a;border-radius:3mm;padding:1.6mm 3mm}
+.pa .bd{flex:1;position:relative;border-top:.3mm solid #3a3733;border-bottom:.3mm solid #3a3733}
+.pa .b1,.pa .b2,.pa .b3{height:var(--c,4mm);display:flex;align-items:center;padding-left:.4mm}
+.pa .b1{border-bottom:.3mm dashed #3a3733}
+.pa .b2{border-bottom:.5mm solid #1b1a17}
+.pa svg{width:calc(var(--c,4mm)*1.15);height:calc(var(--c,4mm)*.88);display:block}
+.pa .z{position:absolute;left:calc(var(--c,4mm)*1.8);top:0;bottom:0;display:flex;align-items:center;font-size:calc(var(--c,4mm)*1.75);line-height:1;font-weight:400;white-space:nowrap}
+/* separar */
+.gl{font-size:13pt;line-height:1.5;border-bottom:.3mm solid #b9b0a1;padding:0 1mm;white-space:nowrap;overflow:hidden}
+.wbs{display:flex;gap:2mm;flex-wrap:nowrap}
+.wb{position:relative;border:.4mm solid #1b1a17;border-radius:1.5mm;flex:none;display:flex;flex-direction:column;justify-content:center}
+.wb i{display:block;height:var(--c,4mm);border-bottom:.25mm solid #b9b0a1}
+.wb i:nth-child(2){border-bottom-color:#5a554d}
+.wb i:last-of-type{border-bottom:0}
+.wb .z{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:calc(var(--c,4mm)*1.75);font-weight:400;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:1.6mm 2.5mm}
+.chips>span{border:.3mm solid #8d8577;border-radius:2mm;padding:.4mm 2.2mm;font-size:12.5pt;line-height:1.5}
+.gx{display:grid;gap:1.6mm 5mm;align-items:center}
+.it{display:flex;align-items:center;gap:1mm;font-size:13pt;white-space:nowrap}
+.bx{display:inline-grid;place-items:center;min-width:12mm;height:9mm;border:.3mm solid #8d8577;border-radius:1.4mm;padding:0 1mm;font-size:12pt;vertical-align:middle;flex:none}
+.bx.s{min-width:8mm}
+.tb{border-collapse:collapse;font-size:12pt}
+.tb td,.tb th{border:.3mm solid #8d8577;padding:0 2mm;height:8.5mm;text-align:center}
+.tb th{font:700 10.5pt Andika,sans-serif;background:#f6f1e7}
+.cir{display:inline-grid;place-items:center;width:9mm;height:9mm;border:.35mm solid #1b1a17;border-radius:50%;font:700 13pt Andika,sans-serif;flex:none}
+.show-sol .cir.ok{border-color:#d8452b;color:#d8452b;background:#fde4dc}
+.lnw{flex:1;border-bottom:.3mm solid #8d8577;min-height:9mm;display:flex;align-items:flex-end;justify-content:center;padding-bottom:.5mm}
+.sheet.ad .qt,.sheet.ad .en{font-size:15pt}
+.sheet.ad .opts{font-size:15pt}
+.sheet.ad .chips>span{font-size:16pt}
+.sheet.ad .it{font-size:16pt}
+.sheet.ad .gl{font-size:17pt}
+</style>
+<div class="sheets">
+<section>
+  <h2>Cara 1 · lectura</h2>
+  <div class="fit"><div class="sheet" id="s1"></div></div>
+</section>
+<section>
+  <h2>Cara 2 · comprensión y lengua</h2>
+  <div class="fit"><div class="sheet" id="s2"></div></div>
+</section>
+</div>
+
+<style>
+footer.pg{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 32px;font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+footer.pg a{color:inherit}
+@page{size:A4 portrait;margin:0}
+@media print{
+  html,body{background:#fff!important}
+  .noprint,.ui,footer.pg,.rg,.sheets>section>h2{display:none!important}
+  .sheets{display:block;padding:0;max-width:none}
+  .fit{height:auto!important}
+  .sheet{transform:none!important;box-shadow:none;border-radius:0;break-after:page}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<footer class="pg noprint">
+  <span>© 2026 Elena Velasco Fernández de Bobadilla · <a href="https://www.instagram.com/con_ceras_o_maderas/">Con Ceras o Maderas</a> · Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a></span>
+  <a href="https://hits.sh/concerasomaderas.github.io/fichasemanallengua/"><img alt="" onerror="this.parentNode.style.display='none'" src="https://hits.sh/concerasomaderas.github.io/fichasemanallengua.svg?label=visitas&color=d8452b"></a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const TX=[
+{t:'El gato Bigotes',np:['Marta','Bigotes'],x:`Marta tiene un gato. Se llama Bigotes. Bigotes es gris y tiene los ojos verdes. Por la mañana, Bigotes duerme en el sofá. Por la tarde, juega con una pelota de lana. Un día, la pelota se metió debajo de la cama. Bigotes no podía sacarla. Marta movió la cama y le dio la pelota. Bigotes ronroneó muy contento. Marta y Bigotes son muy buenos amigos.`,
+l:[['¿Cómo se llama el gato?','Bigotes','Pelusa','Manchas'],['¿De qué color son sus ojos?','verdes','azules','marrones'],['¿Dónde duerme Bigotes por la mañana?','en el sofá','en la cama','en una caja']],
+i:[['¿Por qué ronroneó Bigotes?','porque Marta le dio la pelota','porque tenía hambre','porque estaba cansado'],['¿Qué hizo Marta para ayudarle?','movió la cama','compró otra pelota','llamó a su madre'],['¿Cómo se sentía Bigotes cuando no podía sacar la pelota?','preocupado','feliz','dormido']],
+c:['¿Te gustaría tener un gato? ¿Por qué?','¿Cómo cuidarías tú a una mascota?']},
+{t:'La carta a los Reyes',np:['Pablo','Lucía','Reyes Magos'],x:`Pablo escribió una carta a los Reyes Magos. Pidió una bici roja y un libro de dinosaurios. También pidió un regalo para su hermana Lucía. La noche del cinco de enero, Pablo dejó agua para los camellos. Se fue a dormir muy pronto. Por la mañana, corrió al salón. ¡Allí estaba la bici roja! Lucía tenía una muñeca nueva. Los dos se dieron un abrazo muy fuerte.`,
+l:[['¿De qué color era la bici?','roja','azul','verde'],['¿Qué dejó Pablo para los camellos?','agua','leche','galletas'],['¿Cómo se llama su hermana?','Lucía','Laura','Lola']],
+i:[['¿Por qué se fue Pablo a dormir pronto?','porque quería que llegaran los Reyes','porque estaba enfermo','porque tenía colegio'],['¿Cómo se sentía Pablo por la mañana?','muy contento','triste','enfadado'],['¿Qué nos dice de Pablo que pidiera un regalo para Lucía?','que piensa en su hermana','que no le gustan los regalos','que quería dos muñecas']],
+c:['¿Qué pedirías tú para otra persona? ¿Por qué?','¿Qué es lo más bonito de hacer un regalo?']},
+{t:'Un día de lluvia',np:['Sofía'],x:`Hoy llueve mucho. Sofía no puede salir al patio. Está un poco triste. Su abuelo le da unas botas amarillas y un paraguas.
+—Vamos a dar un paseo —dice el abuelo.
+En la calle hay muchos charcos. Sofía salta en todos. ¡Plof, plof, plof! Ven un caracol en una hoja. Al volver a casa, toman un chocolate caliente. Ahora a Sofía le encanta la lluvia.`,
+l:[['¿De qué color son las botas?','amarillas','rojas','negras'],['¿Qué animal ven en una hoja?','un caracol','una rana','un pájaro'],['¿Qué toman al volver a casa?','un chocolate caliente','un zumo','un helado']],
+i:[['¿Por qué estaba triste Sofía al principio?','porque no podía salir al patio','porque se le rompió el paraguas','porque tenía frío'],['¿Qué hace Sofía en los charcos?','salta','nada','pesca'],['¿Qué piensa ahora Sofía de la lluvia?','que le gusta','que le da miedo','que es aburrida']],
+c:['¿Qué te gusta hacer a ti los días de lluvia?','¿Crees que el abuelo hizo bien en sacar a Sofía? ¿Por qué?']},
+{t:'El huerto del cole',np:['Hugo'],x:`En el cole de Hugo hay un huerto. Cada clase cuida una parte. La clase de Hugo plantó tomates, lechugas y fresas. Todos los días, un niño riega las plantas. El lunes le toca a Hugo. Llena la regadera y riega con cuidado. Después de unas semanas, salen las primeras fresas. Son pequeñas y muy rojas. La maestra las reparte en el recreo. ¡Están dulces y ricas!`,
+l:[['¿Qué plantó la clase de Hugo?','tomates, lechugas y fresas','patatas y cebollas','flores'],['¿Qué día le toca regar a Hugo?','el lunes','el viernes','el miércoles'],['¿Cuándo reparte las fresas la maestra?','en el recreo','al salir del cole','en música']],
+i:[['¿Por qué riega Hugo con cuidado?','para no estropear las plantas','porque tiene prisa','porque el agua está fría'],['¿Por qué tardaron en salir las fresas?','porque las plantas tardan en crecer','porque nadie las regaba','porque hacía calor'],['¿Qué aprendieron los niños con el huerto?','a cuidar las plantas','a cocinar','a pintar']],
+c:['¿Qué plantarías tú en un huerto?','¿Por qué es importante cuidar las plantas?']},
+{t:'Trufa se escapa',np:['Nico','Trufa'],x:`Nico tiene un perro que se llama Trufa. Trufa es pequeño, marrón y muy juguetón. Cada tarde, Nico y su madre lo sacan al parque. Allí Trufa corre detrás de las palomas. Un día, Trufa vio un gato y salió corriendo. Nico lo llamó muchas veces, pero Trufa no volvía. Al final lo encontraron junto a la fuente. Estaba bebiendo agua tan tranquilo. Desde ese día, Nico siempre le pone la correa.`,
+l:[['¿Cómo se llama el perro?','Trufa','Toby','Lupo'],['¿Detrás de qué corre en el parque?','de las palomas','de los niños','de una pelota'],['¿Dónde lo encontraron?','junto a la fuente','en un banco','en casa']],
+i:[['¿Por qué salió corriendo Trufa?','porque vio un gato','porque tenía miedo','porque quería ir a casa'],['¿Cómo se sentía Nico cuando Trufa no volvía?','preocupado','contento','aburrido'],['¿Por qué ahora le pone siempre la correa?','para que no se escape','porque es bonita','porque se lo pidió Trufa']],
+c:['¿Qué harías tú si se perdiera tu mascota?','¿Por qué hay que llevar a los perros con correa?']},
+{t:'La tarta de la abuela',np:['Carmen','Elena'],x:`Mañana es el cumpleaños de la abuela Carmen. Elena y su padre quieren hacerle una tarta. Primero mezclan harina, huevos, leche y azúcar. Después ponen la masa en el horno. Mientras la tarta se hace, Elena dibuja una tarjeta. Dibuja a la abuela con un sombrero de flores. Cuando la tarta está lista, la decoran con fresas y nata. Al día siguiente, la abuela sopla las velas.
+—¡Es la tarta más rica del mundo! —dice.
+Elena sonríe orgullosa.`,
+l:[['¿De quién es el cumpleaños?','de la abuela Carmen','de Elena','del padre'],['¿Con qué decoran la tarta?','con fresas y nata','con chocolate','con caramelos'],['¿Qué dibuja Elena en la tarjeta?','a la abuela con un sombrero','un pastel','su casa']],
+i:[['¿Por qué hacen la tarta en casa?','para darle una sorpresa a la abuela','porque la tienda estaba cerrada','porque no tenían tarta'],['¿Cómo se siente la abuela con la tarta?','muy contenta','enfadada','cansada'],['¿Por qué sonríe Elena orgullosa?','porque a la abuela le gustó la tarta','porque ganó un premio','porque se comió la tarta']],
+c:['¿Qué regalo harías tú con tus manos para alguien de tu familia?','¿Prefieres un regalo comprado o uno hecho a mano? ¿Por qué?']},
+{t:'Carnaval en el cole',np:['Lucas','Aitana','Carnaval'],x:`El viernes es Carnaval y en el cole todos van disfrazados. Lucas quiere ir de pirata. Su madre le hace un parche negro y un sombrero de papel. Su amiga Aitana va de mariposa, con unas alas de colores. En el patio hay un desfile. Los niños caminan en fila mientras suena la música. De repente, el sombrero de Lucas sale volando con el viento. Aitana corre, lo atrapa y se lo devuelve.
+—¡Gracias, mariposa! —dice Lucas riendo.
+Al final, todos bailan juntos en el patio.`,
+l:[['¿De qué se disfraza Lucas?','de pirata','de mago','de león'],['¿De qué va Aitana?','de mariposa','de princesa','de abeja'],['¿Qué se lleva el viento?','el sombrero de Lucas','el parche','las alas']],
+i:[['¿Por qué le da las gracias Lucas a Aitana?','porque le devolvió el sombrero','porque le prestó sus alas','porque bailó con él'],['¿Para qué hizo la madre el sombrero de papel?','para el disfraz de Lucas','para un cumpleaños','para el sol'],['¿Cómo es Aitana?','una buena amiga','una niña egoísta','una niña asustada']],
+c:['¿De qué te gustaría disfrazarte a ti? ¿Por qué?','¿Qué habrías hecho tú si se volara el sombrero de un amigo?']},
+{t:'El desayuno andaluz',np:['Irene','Samuel','Andalucía'],x:`El 28 de febrero es el día de Andalucía. En el cole de Irene preparan un desayuno andaluz. Cada niño trae algo de casa. Irene lleva pan, aceite de oliva y tomate. Su amigo Samuel trae naranjas de su huerta. En la clase cuelgan una bandera verde y blanca. Antes de desayunar, cantan el himno todos juntos. Después, la maestra unta el pan con aceite y tomate.
+—¡Qué rico está! —dice Samuel.
+Irene piensa que es el mejor desayuno del año.`,
+l:[['¿Qué día es el día de Andalucía?','el 28 de febrero','el 6 de enero','el 1 de mayo'],['¿Qué lleva Irene?','pan, aceite y tomate','leche y galletas','zumo y fruta'],['¿De qué colores es la bandera?','verde y blanca','roja y amarilla','azul y blanca']],
+i:[['¿Por qué cada niño trae algo de casa?','para preparar el desayuno entre todos','porque no hay comedor','porque es su cumpleaños'],['¿De dónde son las naranjas de Samuel?','de su huerta','del supermercado','de la playa'],['¿Cómo se siente Irene en el desayuno?','muy contenta','triste','con sueño']],
+c:['¿Cuál es tu desayuno favorito?','¿Por qué crees que es bueno desayunar bien?']},
+{t:'La visita al zoo',np:['Daniel'],x:`La clase de segundo fue de excursión al zoo. Primero vieron a los elefantes bañándose en una charca. Después fueron a ver a las jirafas, que comían hojas de los árboles más altos. A Daniel le gustaron mucho los monos. Saltaban de rama en rama y hacían muecas.
+—¡Parecen mi hermano pequeño! —dijo Daniel, y todos se rieron.
+A la hora de comer, se sentaron en el césped con sus mochilas. Antes de volver, la cuidadora les explicó qué comen los leones. Fue un día estupendo.`,
+l:[['¿Adónde fue de excursión la clase?','al zoo','a la playa','al museo'],['¿Qué hacían los elefantes?','bañarse en una charca','dormir','correr'],['¿Qué animales le gustaron más a Daniel?','los monos','los leones','las jirafas']],
+i:[['¿Por qué pueden comer las jirafas hojas tan altas?','porque tienen el cuello muy largo','porque saltan mucho','porque vuelan'],['¿Por qué se rieron todos?','por lo que dijo Daniel','porque un mono se cayó','porque llovía'],['¿Qué es una cuidadora del zoo?','una persona que cuida a los animales','una maestra','una vendedora de helados']],
+c:['¿Crees que los animales están bien en un zoo? ¿Por qué?','¿Qué animal te gustaría ver de cerca? ¿Por qué?']},
+{t:'El libro misterioso',np:['Martina','Rosa'],x:`Los viernes, la clase de Martina va a la biblioteca. La bibliotecaria se llama Rosa y siempre lleva unas gafas grandes. Un viernes, Rosa les dijo:
+—Hoy cada uno elegirá un libro misterioso.
+Los libros estaban envueltos en papel de regalo. Martina eligió uno con un lazo azul. Al abrirlo, encontró un cuento de dragones. Al principio pensó que no le iba a gustar. Pero empezó a leer y no podía parar. El dragón del cuento tenía miedo del fuego. ¡Qué dragón tan raro! Martina se llevó el libro a casa y lo terminó esa misma noche.`,
+l:[['¿Qué día van a la biblioteca?','los viernes','los lunes','los martes'],['¿Cómo se llama la bibliotecaria?','Rosa','Rita','Rocío'],['¿De qué era el cuento de Martina?','de dragones','de piratas','de hadas']],
+i:[['¿Por qué eran libros misteriosos?','porque estaban envueltos y no se veía el título','porque no tenían letras','porque eran muy viejos'],['¿Por qué es raro el dragón del cuento?','porque los dragones suelen echar fuego','porque era pequeño','porque volaba'],['¿Le gustó el libro a Martina?','sí, porque lo terminó esa noche','no, porque lo dejó','no lo sabemos']],
+c:['¿Te gustaría elegir un libro sin saber de qué es? ¿Por qué?','¿Qué libro le recomendarías a un amigo?']},
+{t:'En el mercado',np:['Álex','Pilar'],x:`El sábado, Álex acompañó a su tía Pilar al mercado. Había muchos puestos con frutas, verduras, pescado y pan. En la frutería compraron manzanas, plátanos y una sandía enorme. La sandía pesaba tanto que Álex no podía llevarla.
+—Yo llevo la sandía y tú llevas el pan —dijo su tía.
+En la pescadería, Álex vio un pulpo y se asustó un poco. El pescadero le explicó que tiene ocho patas. Antes de irse, la panadera le regaló una magdalena. Álex volvió a casa con la bolsa del pan y una sonrisa.`,
+l:[['¿Con quién fue Álex al mercado?','con su tía Pilar','con su abuelo','con su madre'],['¿Qué compraron en la frutería?','manzanas, plátanos y una sandía','naranjas y uvas','peras'],['¿Cuántas patas tiene el pulpo?','ocho','seis','cuatro']],
+i:[['¿Por qué llevó Álex el pan?','porque la sandía pesaba demasiado','porque le gusta el pan','porque se lo pidió el pescadero'],['¿Por qué se asustó un poco con el pulpo?','porque nunca había visto uno tan de cerca','porque le mordió','porque olía mal'],['¿Por qué volvió Álex con una sonrisa?','porque se lo pasó bien y le regalaron una magdalena','porque terminó pronto','porque no compraron nada']],
+c:['¿Qué puesto del mercado te gusta más? ¿Por qué?','¿Cómo puedes ayudar tú cuando vas a comprar?']},
+{t:'La semilla de Leo',np:['Leo'],x:`Leo encontró una semilla en el bolsillo de su abrigo. No sabía de qué planta era. La plantó en un vaso de yogur con tierra y la puso junto a la ventana. Todos los días la miraba, pero no pasaba nada.
+—Ten paciencia —le dijo su madre—. Las plantas crecen despacio.
+Una semana después, salió un brote verde muy pequeño. Leo lo regaba un poco cada día. Poco a poco, la planta fue creciendo. Un día de primavera, apareció una flor amarilla enorme. ¡Era un girasol! Leo lo midió y era más alto que él.`,
+l:[['¿Dónde encontró Leo la semilla?','en el bolsillo de su abrigo','en el patio','en un libro'],['¿Dónde la plantó?','en un vaso de yogur','en el jardín','en una maceta grande'],['¿Qué planta era?','un girasol','una rosa','un tomate']],
+i:[['¿Por qué la puso junto a la ventana?','porque las plantas necesitan luz','porque allí hacía frío','porque no cabía en otro sitio'],['¿Qué quiere decir «ten paciencia»?','que hay que esperar con calma','que hay que correr','que hay que regar mucho'],['¿Por qué estaba orgulloso Leo al final?','porque su planta creció gracias a él','porque ganó un concurso','porque compró una flor']],
+c:['¿Para qué cosas hay que tener paciencia?','¿Qué te gustaría plantar a ti? ¿Por qué?']},
+{t:'La portera',np:['Valeria','Iker'],x:`El equipo de Valeria jugaba la final del torneo del colegio. Valeria era la portera. Estaba muy nerviosa y le temblaban un poco las piernas. El partido empezó y el otro equipo marcó un gol. Sus compañeros la animaron:
+—¡Tranquila, Valeria, tú puedes!
+En la segunda parte, su amigo Iker empató con un tiro muy fuerte. Faltaba un minuto cuando un delantero chutó hacia la portería. Valeria saltó, estiró los brazos y paró el balón. Sonó el pitido final y quedaron empatados. Aunque no ganaron la copa, todos abrazaron a Valeria. Ella aprendió que lo importante es jugar en equipo.`,
+l:[['¿En qué puesto jugaba Valeria?','de portera','de delantera','de defensa'],['¿Quién marcó el gol del empate?','Iker','Valeria','el entrenador'],['¿Cómo terminó el partido?','empatados','ganaron','perdieron']],
+i:[['¿Por qué le temblaban las piernas a Valeria?','porque estaba nerviosa','porque tenía frío','porque estaba enferma'],['¿Por qué la abrazaron todos aunque no ganaron?','porque paró un balón muy importante','porque era su cumpleaños','porque se iba del equipo'],['¿Qué significa «jugar en equipo»?','ayudarse entre todos','jugar solo','ganar siempre']],
+c:['¿Cómo te sientes tú cuando pierdes un juego?','¿Qué es más importante, ganar o divertirse? ¿Por qué?']},
+{t:'El faro',np:['Mateo'],x:`La abuela de Mateo vive en un pueblo junto al mar. Cerca de su casa hay un faro blanco y rojo. Por la noche, su luz gira y gira sin parar.
+—¿Para qué sirve el faro? —preguntó Mateo.
+—Avisa a los barcos de que hay rocas cerca de la costa —explicó la abuela—. Así no chocan.
+Una noche hubo una tormenta muy fuerte. El viento soplaba y las olas eran gigantes. Mateo miró por la ventana y vio la luz del faro. A lo lejos, un barco pesquero volvía despacio al puerto. Mateo pensó que el faro era como un amigo que cuida de los marineros.`,
+l:[['¿Dónde vive la abuela de Mateo?','en un pueblo junto al mar','en una ciudad','en la montaña'],['¿De qué colores es el faro?','blanco y rojo','azul y blanco','amarillo'],['¿Qué tiempo hizo una noche?','una tormenta muy fuerte','mucho calor','nevó']],
+i:[['¿Para qué sirve un faro?','para avisar a los barcos de las rocas','para iluminar la playa','para pescar'],['¿Por qué volvía el barco despacio?','por la tormenta','porque no tenía gasolina','porque iba a pescar'],['¿Por qué dice Mateo que el faro es como un amigo?','porque cuida de los marineros','porque habla','porque juega con él']],
+c:['¿Qué personas o cosas cuidan de nosotros en el pueblo o la ciudad?','¿Te gustaría vivir junto al mar? ¿Por qué?']},
+{t:'Pupi, la tortuga',np:['Noa','Pupi','Javier'],x:`En la clase de Noa hay una tortuga que se llama Pupi. Cada semana, un niño se encarga de cuidarla. Esta semana le toca a Noa. Por la mañana le cambia el agua y le da lechuga. Por la tarde, apunta en un cuaderno lo que ha comido Pupi. El miércoles, Noa vio que Pupi no se movía y se asustó. Fue corriendo a buscar al maestro Javier.
+—No te preocupes —le dijo él—. Pupi está durmiendo. Cuando hace frío, las tortugas se mueven muy poco.
+Noa le puso una lámpara para darle calor. Al rato, Pupi sacó la cabeza y empezó a comer. Noa respiró tranquila y escribió en el cuaderno: «Pupi tenía frío».`,
+l:[['¿Qué animal es Pupi?','una tortuga','un hámster','un pez'],['¿Qué le da Noa de comer?','lechuga','zanahorias','galletas'],['¿Cómo se llama el maestro?','Javier','Jorge','Juan']],
+i:[['¿Por qué se asustó Noa?','porque pensó que a Pupi le pasaba algo','porque Pupi la mordió','porque se escapó'],['¿Para qué le puso la lámpara?','para darle calor','para verla mejor','para que durmiera'],['¿Por qué apunta Noa lo que come Pupi?','para saber cómo está','para hacer los deberes','para dibujar']],
+c:['¿Te gustaría tener una mascota en clase? ¿Por qué?','¿Qué hay que hacer para cuidar bien a un animal?']},
+{t:'El robot reciclado',np:['Adrián','Alba'],x:`Adrián quería construir un robot para la feria de ciencias. Buscó en casa cajas de cartón, tapones, botes y cables viejos. Con una caja grande hizo el cuerpo y con un bote, la cabeza. Su hermana Alba le ayudó a pintarlo de color plateado. Le pusieron dos tapones rojos como ojos.
+—Le falta algo —dijo Alba—. Los robots tienen luces.
+Su padre les dio una pequeña linterna y la colocaron en el pecho. ¡Cuando la encendían, el robot brillaba! El día de la feria, muchos niños se acercaron a verlo. La maestra le preguntó a Adrián cómo lo había hecho. Él explicó que todo era material reciclado. Ese día, Adrián se sintió un verdadero inventor.`,
+l:[['¿Para qué construyó Adrián el robot?','para la feria de ciencias','para su cumpleaños','para jugar'],['¿De qué color lo pintaron?','plateado','dorado','azul'],['¿Qué usaron como ojos?','dos tapones rojos','dos botones','dos canicas']],
+i:[['¿Por qué buscó cosas viejas en casa?','porque quería usar material reciclado','porque no tenía juguetes','porque se lo mandaron'],['¿Para qué pusieron una linterna?','para que el robot tuviera luces','para ver de noche','para que pesara más'],['¿Qué es un inventor?','alguien que crea cosas nuevas','un profesor','un cocinero']],
+c:['¿Qué inventarías tú con material reciclado?','¿Por qué es bueno reciclar?']},
+{t:'Una tarde de feria',np:['Rocío'],x:`En primavera llega la feria al pueblo de Rocío. Las calles se llenan de farolillos de colores y de casetas. Rocío se pone su traje de flamenca, que es verde con lunares blancos. Su madre le coloca una flor roja en el pelo. Por la tarde van todos juntos al recinto ferial. Rocío monta en los caballitos y en la noria. Desde arriba de la noria se ve todo el pueblo iluminado. Después bailan sevillanas en la caseta de sus tíos. Rocío se cansa mucho, pero no quiere parar. A la hora de cenar, comparten tortilla y croquetas. Cuando vuelven a casa, Rocío se queda dormida en el coche. Sueña con farolillos y música.`,
+l:[['¿De qué color es el traje de Rocío?','verde con lunares blancos','rojo con lunares negros','azul'],['¿Qué le pone su madre en el pelo?','una flor roja','un lazo','una peineta'],['¿En qué monta Rocío?','en los caballitos y en la noria','en la montaña rusa','en los coches de choque']],
+i:[['¿Por qué se ve todo el pueblo desde la noria?','porque la noria es muy alta','porque es de día','porque hay un mapa'],['¿Por qué se queda dormida en el coche?','porque está muy cansada','porque está aburrida','porque es por la mañana'],['¿Se lo pasó bien Rocío?','sí, porque no quería parar de bailar','no, porque se aburrió','no lo sabemos']],
+c:['¿Qué fiesta de tu pueblo o ciudad te gusta más?','¿Qué es lo que más te gusta de las fiestas? ¿Por qué?']},
+{t:'El nido del balcón',np:['Carla'],x:`Una mañana de primavera, Carla vio dos golondrinas en el balcón. Iban y venían con barro y ramitas en el pico.
+—Están haciendo un nido —le explicó su padre—. Hay que dejarlas tranquilas.
+Carla las observaba cada día desde la ventana, sin hacer ruido. Pocos días después, en el nido había cuatro huevos. Las golondrinas se turnaban para darles calor. Un día, Carla oyó unos piídos muy finos. ¡Habían nacido los pollitos! Los padres les traían mosquitos sin parar. Los pollitos abrían mucho el pico para comer. Carla lo dibujó todo en su libreta. Al final del verano, las golondrinas se marcharon volando hacia el sur. Carla sabía que volverían la primavera siguiente.`,
+l:[['¿Qué pájaros vio Carla?','golondrinas','palomas','gorriones'],['¿Cuántos huevos había en el nido?','cuatro','dos','seis'],['¿Qué comían los pollitos?','mosquitos','semillas','pan']],
+i:[['¿Por qué había que dejarlas tranquilas?','para que no se asustaran y abandonaran el nido','porque pican','porque estaban dormidas'],['¿Por qué se turnaban para darles calor?','para que los huevos no se enfriaran','porque estaban cansadas','para jugar'],['¿Por qué se marchan al sur?','porque buscan un lugar más cálido','porque se pierden','porque no les gusta el balcón']],
+c:['¿Cómo podemos cuidar a los pájaros de nuestro barrio?','¿Qué animales te gustaría observar? ¿Por qué?']},
+{t:'El castillo de arena',np:['Óscar','Inés'],x:`El domingo, la familia de Óscar fue a la playa. Llevaron sombrilla, toallas, bocadillos y un cubo con su pala. Óscar y su prima Inés construyeron un castillo de arena enorme. Le hicieron torres, un puente y un foso alrededor.
+—Vamos a llenar el foso de agua —propuso Inés.
+Fueron muchas veces a la orilla con el cubo. Pero el agua se iba por la arena y el foso se quedaba seco. De repente, llegó una ola grande y llenó el foso de golpe. ¡Y también se llevó una torre! Óscar e Inés se miraron y empezaron a reír. Después, se bañaron y buscaron conchas. Antes de irse, recogieron toda su basura. La playa quedó tan limpia como la encontraron.`,
+l:[['¿Con quién construyó Óscar el castillo?','con su prima Inés','con su hermano','con su padre'],['¿Qué le hicieron al castillo?','torres, un puente y un foso','ventanas','una puerta'],['¿Qué buscaron después de bañarse?','conchas','cangrejos','piedras']],
+i:[['¿Por qué no se llenaba el foso con el cubo?','porque el agua se iba por la arena','porque el cubo estaba roto','porque no había agua'],['¿Por qué se rieron Óscar e Inés?','porque la ola llenó el foso pero rompió una torre','porque se cayeron','porque Inés contó un chiste'],['¿Por qué recogieron la basura?','para cuidar la playa','porque se lo pidió un socorrista','para jugar']],
+c:['¿Qué te gusta hacer en la playa o en la piscina?','¿Qué pasaría si nadie recogiera su basura en la playa?']},
+{t:'Perdida en el bosque',np:['Ramón','Lola'],x:`La clase fue de excursión al bosque. Cada niño llevaba una mochila con agua, un bocadillo y una gorra. El guía, que se llamaba Ramón, les enseñó a reconocer huellas de animales. Encontraron huellas de conejo y de jabalí junto al río.
+—Fijaos en esta piña —dijo Ramón—. Una ardilla se ha comido sus piñones.
+Más adelante, Lola se separó un poco del grupo para coger una flor. Cuando levantó la cabeza, no veía a nadie. Se puso nerviosa, pero recordó lo que les había dicho el guía: si te pierdes, quédate quieto y llama.
+—¡Estoy aquí! —gritó Lola.
+Enseguida, Ramón y sus compañeros aparecieron entre los árboles. Lola aprendió que en el bosque hay que ir siempre con el grupo. Por la tarde volvieron al cole cansados y contentos.`,
+l:[['¿Cómo se llamaba el guía?','Ramón','Raúl','Roberto'],['¿De qué animales vieron huellas?','de conejo y de jabalí','de oso y de lobo','de perro y de gato'],['¿Qué se había comido la ardilla?','los piñones de una piña','bellotas','castañas']],
+i:[['¿Por qué se separó Lola del grupo?','para coger una flor','porque estaba enfadada','para buscar agua'],['¿Por qué hizo bien Lola en quedarse quieta y llamar?','porque así la encontraron rápido','porque estaba cansada','porque no sabía andar'],['¿Qué aprendió Lola?','que hay que ir siempre con el grupo','que las flores son bonitas','que el bosque da miedo']],
+c:['¿Qué harías tú si te perdieras en una excursión?','¿Por qué hay que respetar la naturaleza?']},
+{t:'El concurso de talentos',np:['Bruno','Sara'],x:`Al final del curso, el colegio organizó un concurso de talentos. Bruno sabía hacer trucos de magia, pero le daba mucha vergüenza salir al escenario. Su amiga Sara tocaba muy bien la flauta.
+—¿Y si actuamos juntos? —le propuso Sara—. Yo toco mientras tú haces la magia.
+Durante dos semanas ensayaron en el recreo. El día del concurso, el salón de actos estaba lleno de familias. Bruno se puso un sombrero negro y Sara empezó a tocar. Bruno sacó un pañuelo de colores de una caja vacía. Después hizo desaparecer una moneda. El público aplaudía cada vez más fuerte. No ganaron el primer premio, pero el jurado les dio un diploma por su trabajo en equipo. Bruno descubrió que, con una amiga al lado, la vergüenza se hace más pequeña.`,
+l:[['¿Qué sabía hacer Bruno?','trucos de magia','tocar la guitarra','cantar'],['¿Qué instrumento tocaba Sara?','la flauta','el piano','el tambor'],['¿Cuánto tiempo ensayaron?','dos semanas','un día','un mes']],
+i:[['¿Por qué Bruno no quería salir solo?','porque le daba vergüenza','porque no sabía trucos','porque estaba enfermo'],['¿Por qué les dieron un diploma?','por su trabajo en equipo','porque eran los más pequeños','porque llegaron tarde'],['¿Qué quiere decir que «la vergüenza se hace más pequeña»?','que se siente más seguro','que se hace bajito','que se esconde']],
+c:['¿Qué talento tienes tú?','¿Cómo ayudarías a un amigo que tiene vergüenza?']},
+{t:'Adiós, segundo',np:['Marcos','Julia','Iván'],x:`Es el último día de clase. En el aula de segundo ya no quedan dibujos en las paredes. Los cuadernos están en las mochilas y las mesas, vacías. La maestra reúne a todos en la alfombra.
+—Este año hemos aprendido muchas cosas —dice—. ¿Qué es lo que más os ha gustado?
+Marcos dice que el huerto, porque comió las fresas que plantó. Julia recuerda la excursión al zoo y los monos traviesos. Iván dice que lo mejor fue leer cuentos largos él solo. La maestra les reparte una carta a cada uno. En la carta escribe algo bonito de cada niño. Julia lee la suya y se emociona: «Eres valiente y siempre ayudas a los demás». Antes de salir, se hacen una foto todos juntos. Luego se despiden con un gran abrazo. ¡El año que viene se volverán a ver en tercero!`,
+l:[['¿Qué día es?','el último día de clase','el primer día','un sábado'],['¿Qué recuerda Julia?','la excursión al zoo','la feria','el carnaval'],['¿Qué les reparte la maestra?','una carta','un caramelo','un libro']],
+i:[['¿Por qué ya no quedan dibujos en las paredes?','porque se acaba el curso y los han quitado','porque se cayeron','porque nadie dibujó'],['¿Por qué se emociona Julia?','porque la maestra escribió algo bonito de ella','porque está triste','porque se hizo daño'],['¿En qué curso estarán el año que viene?','en tercero','en primero','en segundo']],
+c:['¿Qué es lo que más te ha gustado de este curso?','¿Qué le escribirías tú a un compañero en una carta?']}
+];
+
+/* ---------- generador por letras (at. diversidad) ---------- */
+const UNITS=[['l','l'],['m','m'],['s','s'],['p','p'],['yn','y (nexo)'],['t','t'],['n','n'],['d','d'],['c','ca co cu'],['qu','que qui'],['h','h'],['ch','ch'],['f','f'],['g','ga go gu'],['gue','gue gui'],['gü','güe güi'],['R','r (inicio)'],['r','-r-'],['rr','-rr-'],['j','j'],['ge','ge gi'],['z','za zo zu'],['ce','ce ci'],['b','b'],['ñ','ñ'],['ll','ll'],['v','v'],['y','y'],['x','x'],['k','k'],['w','w'],['br','br'],['bl','bl'],['pr','pr'],['pl','pl'],['fr','fr'],['fl','fl'],['dr','dr'],['tr','tr'],['cr','cr'],['cl','cl'],['gr','gr'],['gl','gl']];
+function units(w){
+  w=w.toLowerCase().normalize('NFD').replace(/[̀́]/g,'').normalize('NFC');
+  const out=new Set();if(w==='y'){out.add('yn');return out}
+  const V='aeiou';
+  for(let i=0;i<w.length;i++){const c=w[i],n=w[i+1]||'',n2=w[i+2]||'';
+    if(V.includes(c)||c==='ü')continue;
+    if(c==='c'&&n==='h'){out.add('ch');i++;continue}
+    if(c==='l'&&n==='l'){out.add('ll');i++;continue}
+    if(c==='r'&&n==='r'){out.add('rr');i++;continue}
+    if(c==='q'){out.add('qu');i++;continue}
+    if('bcfgpt'.includes(c)&&(n==='r'||n==='l')&&!(c==='t'&&n==='l')){out.add(c+n);i++;continue}
+    if(c==='d'&&n==='r'){out.add('dr');i++;continue}
+    if(c==='g'){if(n==='u'&&'ei'.includes(n2)){out.add('gue');i++;continue}if(n==='ü'){out.add('gü');i++;continue}out.add('ei'.includes(n)?'ge':'g');continue}
+    if(c==='c'){out.add('ei'.includes(n)?'ce':'c');continue}
+    if(c==='r'){out.add(i===0||'lns'.includes(w[i-1])?'R':'r');continue}
+    out.add(c)}
+  return out}
+
+const ADN=[['Lola','f'],['Lalo','m'],['Mimí','f'],['Memo','m'],['Ema','f'],['Lía','f'],['Elio','m'],['Pepe','m'],['Pepa','f'],['Pili','f'],['Susi','f'],['Sami','m'],['Simón','m'],['Tito','m'],['Tomás','m'],['Tina','f'],['Toni','m'],['Nina','f'],['Dani','m'],['Dalia','f'],['Ana','f'],['Teo','m'],['Leo','m'],['Lupe','f'],['Paco','m'],['Coco','m'],['Camila','f'],['Kiko','m'],['Quique','m'],['Hugo','m'],['Helena','f'],['Chema','m'],['Chelo','f'],['Fina','f'],['Fede','m'],['Gala','f'],['Guille','m'],['Rosa','f'],['Rita','f'],['Rafa','m'],['Lara','f'],['Mario','m'],['Sara','f'],['Jaime','m'],['Julia','f'],['Gema','f'],['Zoe','f'],['Celia','f'],['Bea','f'],['Beto','m'],['Toño','m'],['Vera','f'],['Vito','m'],['Yoli','f'],['Xavi','m'],['Kika','f'],['Wilma','f'],['Bruno','m'],['Blanca','f'],['Pedro','m'],['Flor','f'],['Andrés','m'],['Trini','f'],['Clara','f'],['Gloria','f'],['Pablo','m'],['Fran','m']].map(([w,g])=>({w,g}));
+/* k: a animal, p persona, f comida, b bebida, o objeto, l para leer */
+const ADS=`pato m a|mula f a|oso m a|osa f a|sapo m a|mono m a|puma m a|foca f a|gato m a|gata f a|perro m a|perra f a|rana f a|ratón m a|burro m a|vaca f a|loro m a|toro m a|lobo m a|pollo m a|pez m a|jirafa f a|zorro m a|koala m a|pingüino m a|gusano m a|conejo m a|pájaro m a|tigre m a|cabra f a|oveja f a|caballo m a|llama f a|cerdo m a|búho m a|abeja f a|delfín m a|topo m a|tucán m a|pulpo m a|camello m a|ciervo m a|mamá f p|papá m p|nene m p|nena f p|tía f p|tío m p|bebé m p|niño m p|niña f p|abuelo m p|abuela f p|primo m p|prima f p|amigo m p|amiga f p|hada f p|rey m p|reina f p|pirata m p|lima f f|limón m f|pera f f|manzana f f|uva f f|patata f f|tomate m f|sopa f f|pasta f f|queso m f|pan m f|piña f f|melón m f|mango m f|kiwi m f|coco m f|fresa f f|plátano m f|helado m f|pastel m f|tarta f f|sandía f f|galleta f f|tostada f f|chocolate m f|nata f f|filete m f|leche f b|zumo m b|batido m b|cacao m b|café m b|mesa f o|pala f o|palo m o|pelota f o|maleta f o|moto f o|mapa m o|tapa f o|dado m o|tela f o|cama f o|cuna f o|cubo m o|taza f o|vaso m o|llave f o|silla f o|bota f o|botón m o|globo m o|lápiz m o|goma f o|gorro m o|muñeca f o|muñeco m o|coche m o|tren m o|barco m o|cometa f o|regalo m o|zapato m o|vela f o|foto f o|lupa f o|sombrero m o|peine m o|jabón m o|toalla f o|yoyó m o|flauta f o|piano m o|tambor m o|campana f o|capa f o|bata f o|falda f o|bufanda f o|camisa f o|nota f l|libro m l|cuento m l|carta f l|cuaderno m l`.split('|').map(s=>{const[w,g,k]=s.split(' ');return{w,g,k}});
+/* t: '' todos, v solo seres vivos, c comida */
+const ADA=`lindo linda|malo mala|alto alta|bajo baja|feo fea|lento lenta v|listo lista v|sano sana v|mono mona|solo sola|nuevo nueva|rojo roja|gordo gorda|flaco flaca v|bonito bonita|pesado pesada|peludo peluda v|limpio limpia|sucio sucia|tímido tímida v|pequeño pequeña|blanco blanca|negro negra|dulce dulce c|grande grande|feliz feliz v|triste triste v|azul azul|verde verde|amable amable v|suave suave|enorme enorme|salado salada c|simpático simpática v|guapo guapa v|fino fina|duro dura|amarillo amarilla|hermoso hermosa|rico rica c|tranquilo tranquila v|travieso traviesa v`.split('|').map(s=>{const[m,f,t]=s.split(' ');return{m,f,t:t||''}});
+const ADVT=`ama aman ap|mima miman ap|cuida cuidan ap|pasea pasean a|lame lamen f:helado,chocolate,nata,tarta,pastel,limón,lima|come comen f|pela pelan f:patata,pera,manzana,plátano,piña,uva,melón,mango,kiwi,lima,limón|toma toman fb|bebe beben b|pinta pintan o:mesa,silla,cometa,coche,barco,muñeca,cubo,pelota,vela,taza|lava lavan oa:taza,vaso,mesa,coche,perro,gato,bota,camisa,falda,toalla,cubo,pala,muñeca,peine|mete meten o:lápiz,goma,muñeca,pelota,dado,botón,llave,regalo,libro|tapa tapan o:taza,vaso,cubo,cuna,cama,maleta|mira miran aopfl|ve ven aopfl|tiene tienen aofl|busca buscan aol|lee leen l|coge cogen ofl|lleva llevan ofl|quiere quieren afol|usa usan o:lápiz,goma,lupa,pala,cubo,peine,jabón,toalla,llave,taza,vaso|dibuja dibujan ao|toca tocan o:piano,flauta,tambor,campana|moja mojan o:tela,toalla,pan,galleta,camisa,falda,bata|sopla soplan o:vela,globo,flauta|saluda saludan ap|abraza abrazan ap|guarda guardan ol|pide piden fol|limpia limpian o:mesa,silla,coche,taza,vaso,bota,zapato,cama,moto|tira tiran o:pelota,dado,palo,globo,cometa|corta cortan fo:pan,queso,tela,tarta,pastel,patata,tomate,piña,melón,sandía|pone ponen o:mesa,gorro,sombrero,bota,bufanda,falda,camisa,capa,bata,zapato|huele huelen f`.split('|').map(s=>{const[w,pl,kk]=s.split(' ');const[k,ls]=kk.split(':');return{w,pl,k,ls:ls?ls.split(','):null}});
+const ADVI=`nada nadan a|salta saltan|pasea pasean|canta cantan|baila bailan|ríe ríen p|llora lloran|corre corren|duerme duermen|juega juegan|come comen|lee leen p|sube suben|baja bajan|camina caminan|pinta pintan p|dibuja dibujan p|silba silban p|sonríe sonríen p|mira miran|vuela vuelan a`.split('|').map(s=>{const[w,pl,k]=s.split(' ');return{w,pl,k:k||''}});
+let ALLOW=new Set();
+const okW=w=>{for(const u of units(w))if(!ALLOW.has(u))return false;return true};
+const okS=s=>s.split(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/).filter(Boolean).every(okW);
+const capF=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const artD=n=>n.g==='m'?'el':'la',artI=n=>n.g==='m'?'un':'una';
+const aDe=n=>n.g==='m'?'al':'a la';
+const rnd=a=>a.length?a[Math.floor(Math.random()*a.length)]:null;
+const living=n=>'ap'.includes(n.k);
+const FOODA=['grande','enorme','pequeño','nuevo'];
+function adjFor(n){const food='fb'.includes(n.k);const c=ADA.filter(a=>food?(a.t==='c'||FOODA.includes(a.m)):(a.t===''||(a.t==='v'&&living(n)))).map(a=>n.g==='m'?a.m:a.f).filter(okW);return rnd(c)}
+function nounOf(kinds,not,ls){return rnd(ADS.filter(n=>kinds.includes(n.k)&&okW(n.w)&&(!not||n.w!==not.w)&&(!ls||ls.includes(n.w))))}
+const objFor=v=>nounOf(v.k.replace(/[ap]/g,'')||'o',null,v.ls);
+const fitsN=(v,n)=>v.k.includes(n.k)&&(!v.ls||v.ls.includes(n.w));
+function genStory(nS){
+  const names=ADN.filter(n=>okW(n.w));const animals=ADS.filter(n=>n.k==='a'&&okW(n.w));
+  const subj=names.length?names:ADS.filter(n=>n.k==='p'&&okW(n.w)).map(n=>({w:capF(n.w),g:n.g,noun:true}));
+  if(!subj.length)return null;
+  const P=rnd(subj),P2=rnd(subj.filter(x=>x.w!==P.w))||null;
+  const N0=rnd(animals)||nounOf('o')||nounOf('fl');
+  const T=[];
+  const add=(id,f)=>T.push({id,f});
+  if(N0){
+    add('tiene',()=>({s:`${P.w} tiene ${artI(N0)} ${N0.w}.`,sl:[['P',P.w],['N',N0.w]]}));
+    add('es',()=>{const a=adjFor(N0);return a&&{s:`${capF(artD(N0))} ${N0.w} es ${a}.`,sl:[['N',N0.w],['A',a]]}});
+    add('ama',()=>{const v=rnd(ADVT.filter(v=>fitsN(v,N0)&&okW(v.w)&&(!living(N0)||['ama','mima','cuida','pasea','lava','abraza','saluda','dibuja','mira','busca'].includes(v.w))));return v&&{s:`${P.w} ${v.w} ${living(N0)?aDe(N0):artD(N0)} ${N0.w}.`,sl:[['P',P.w],['N',N0.w]]}});
+    add('vi',()=>{const v=rnd(ADVI.filter(v=>(v.k===''||v.k===N0.k)&&okW(v.w)));return living(N0)&&v&&{s:`${capF(artD(N0))} ${N0.w} ${v.w}.`,sl:[['N',N0.w]]}});
+    add('con',()=>{const v=rnd(ADVI.filter(v=>['pasea','juega','camina','baila','corre','canta','nada'].includes(v.w)&&okW(v.w)));return v&&{s:`${P.w} ${v.w} con ${artD(N0)} ${N0.w}.`,sl:[['P',P.w],['N',N0.w]]}});
+    add('de',()=>{const a=adjFor(N0);return a&&{s:`${capF(artD(N0))} ${N0.w} de ${P.w} es ${a}.`,sl:[['N',N0.w],['P',P.w],['A',a]]}});
+    add('excl',()=>{const v=rnd(ADVI.filter(v=>(v.k===''||v.k===N0.k)&&okW(v.w)));return living(N0)&&v&&{s:`¡${capF(artD(N0))} ${N0.w} ${v.w}!`,sl:[['N',N0.w]]}});
+    add('come',()=>{const v=rnd(ADVT.filter(v=>['come','lame','huele','quiere'].includes(v.w)&&okW(v.w)));const F=v&&nounOf('f',null,v.ls);return N0.k==='a'&&F&&v&&{s:`${capF(artD(N0))} ${N0.w} ${v.w} ${artD(F)} ${F.w}.`,sl:[['N',N0.w],['N',F.w]]}});
+    add('yn',()=>{const v=rnd(ADVI.filter(v=>v.k===''&&okW(v.pl)));return living(N0)&&v&&{s:`${P.w} y ${artD(N0)} ${N0.w} ${v.pl}.`,sl:[['P',P.w],['N',N0.w]]}});
+  }
+  add('vt',()=>{const v=rnd(ADVT.filter(v=>okW(v.w)&&/[fobl]/.test(v.k)));if(!v)return null;const o=objFor(v);return o&&{s:`${P.w} ${v.w} ${artD(o)} ${o.w}.`,sl:[['P',P.w],['N',o.w]]}});
+  add('su',()=>{const v=rnd(ADVT.filter(v=>okW(v.w)&&['busca','coge','lleva','guarda','limpia','lava','mira','tiene','pinta','usa'].includes(v.w)));if(!v)return null;const o=nounOf(v.k.replace(/[apfb]/g,'')||'o',null,v.ls);return o&&{s:`${P.w} ${v.w} su ${o.w}.`,sl:[['P',P.w],['N',o.w]]}});
+  add('ve',()=>{const o=nounOf('aof');return o&&{s:`${P.w} ve ${artI(o)} ${o.w}.`,sl:[['P',P.w],['N',o.w]]}});
+  add('esP',()=>{const a=rnd(ADA.filter(a=>a.t==='v'||['alto','bajo','lindo','bonito','pequeño','limpio','mojado'].includes(a.m)).map(a=>P.g==='m'?a.m:a.f).filter(okW));return a&&{s:`${P.w} es ${a}.`,sl:[['P',P.w],['A',a]]}});
+  add('fes',()=>{const F=nounOf('f');if(!F)return null;const a=adjFor(F);return a&&{s:`${capF(artD(F))} ${F.w} es ${a}.`,sl:[['N',F.w],['A',a]]}});
+  add('pp',()=>{const v=rnd(ADVT.filter(v=>v.k.includes('p')&&okW(v.w)));return P2&&v&&{s:`${P.w} ${v.w} a ${P2.w}.`,sl:[['P',P.w],['P',P2.w]]}});
+  add('mama',()=>{const M=rnd(ADS.filter(n=>['mamá','papá','abuela','abuelo','tía','tío'].includes(n.w)&&okW(n.w)));const v=rnd(ADVT.filter(v=>v.k.includes('p')&&okW(v.w)));if(!M||!v)return null;const sj=['mamá','papá'].includes(M.w)?capF(M.w):capF(artD(M))+' '+M.w;return{s:`${sj} ${v.w} a ${P.w}.`,sl:[['P',P.w]]}});
+  add('y2',()=>{const v=rnd(ADVI.filter(v=>(v.k===''||v.k==='p')&&okW(v.pl)));return P2&&v&&{s:`${P.w} y ${P2.w} ${v.pl}.`,sl:[['P',P.w],['P',P2.w]]}});
+  const out=[],seen=new Set(),cnt={};
+  const key=x=>x.replace(/[¡!.]/g,'').toLowerCase();
+  const tryT=t=>{for(let k=0;k<12;k++){const r=t.f();if(r&&okS(r.s)&&!seen.has(key(r.s))){seen.add(key(r.s));cnt[t.id]=(cnt[t.id]||0)+1;out.push(r);return true}}return false};
+  const intro=T.find(t=>t.id==='tiene');if(intro)tryT(intro);
+  for(let a=0;a<400&&out.length<nS;a++){const t=rnd(T);if((cnt[t.id]||0)>=(nS>6?2:1)&&a<300)continue;tryT(t)}
+  let title=null;
+  for(const c of [N0&&`${P.w} y ${artD(N0)} ${N0.w}`,N0&&`${capF(artD(N0))} ${N0.w} de ${P.w}`,N0&&`${capF(artD(N0))} ${N0.w}`,P.w])if(c&&okS(c)){title=c;break}
+  return{title:title||P.w,sents:out,P,N0}
+}
+/* alternativas de la misma clase para preguntas */
+function altOf(cat,w){
+  if(cat==='P'){const o=ADN.find(n=>n.w===w);return ADN.filter(n=>n.w!==w&&okW(n.w)&&(!o||n.g===o.g)).map(n=>n.w)}
+  if(cat==='N'){const o=ADS.find(n=>n.w===w);return ADS.filter(n=>n.w!==w&&okW(n.w)&&o&&n.g===o.g&&n.k===o.k).map(n=>n.w)}
+  if(cat==='A'){const isF=ADA.some(a=>a.f===w&&a.m!==w);return ADA.map(a=>isF?a.f:a.m).filter(x=>x!==w&&okW(x))}
+  return[]}
+const reW=w=>new RegExp('(^|[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?=$|[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ])');
+
+const $=s=>document.querySelector(s);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[R(0,a.length-1)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const opt=n=>document.querySelector(`input[name=${n}]:checked`).value;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const UP=/[A-ZÁÉÍÓÚÜÑ¿¡0-9]/;
+const cv=s=>esc(s).replace(/[A-ZÁÉÍÓÚÜÑ0-9]+/g,m=>`<span class="pr">${m}</span>`);
+const z=s=>`<span class="z">${s}</span>`;
+const INK='#1b1a17';
+const SV=(vb,w,h,inner)=>`<svg viewBox="${vb}" style="width:${w}mm;height:${h}mm;display:block;flex:none" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+const IC={
+ b:`<svg viewBox="0 0 20 16" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 5.5 Q5.5 2.5 10 10 Q14.5 2.5 18.5 5.5" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ n:`<svg viewBox="0 0 20 16" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="3.5" r="2.6" fill="#f6c89f" stroke="${INK}" stroke-width=".7"/><circle cx="11.3" cy="3.2" r=".5" fill="${INK}"/><path d="M10 6 L10 11 M10 7.5 L13.5 9.5 M10 7.5 L6.5 9 M10 11 L13 15 M10 11 L7.5 15" stroke="${INK}" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg>`,
+ p:`<svg viewBox="0 0 20 16" xmlns="http://www.w3.org/2000/svg"><path d="M4 8 Q9 2 15 8 Q9 14 4 8Z" fill="#fbdcbc" stroke="${INK}" stroke-width="1"/><path d="M4 8 L1 5 L1 11Z" fill="#fbdcbc" stroke="${INK}" stroke-width="1"/><circle cx="12" cy="7" r=".8" fill="${INK}"/></svg>`};
+let CAR=4;
+const pauta=(w,sol,c)=>`<div class="pa" style="width:${w}mm;--c:${c||CAR}mm"><div class="bd"><div class="b1">${IC.b}</div><div class="b2">${IC.n}</div><div class="b3">${IC.p}</div>${sol!=null?`<span class="z cv"><span>${cv(sol)}</span></span>`:''}</div></div>`;
+const en=(n,t)=>`<div class="en"><span class="nm">${n}</span><div class="et cv" contenteditable="true" spellcheck="false">${cv(t)}</div></div>`;
+const bx=(s,c)=>`<span class="bx ${c||''}">${s!=null?z(esc(s)):''}</span>`;
+
+/* ---------- utilidades de texto ---------- */
+const words=s=>s.replace(/[¿?¡!.,;:«»—"]/g,' ').split(/\s+/).filter(Boolean);
+function sentsOf(x){return (x.replace(/\n/g,' ').match(/[^.!?]+[.!?]+/g)||[]).map(s=>s.trim()).filter(s=>s&&!/[—«»:"]/.test(s)&&!/\d/.test(s))}
+const pw=(s,w)=>{w=w.slice();const e=(s.match(/[.!?]+$/)||[''])[0],b=(s.match(/^[¡¿]/)||[''])[0];w[w.length-1]+=e;w[0]=b+w[0];return w};
+const STOP=new Set('el la los las un una unos unas y o de del al en con por para que se su sus le les lo mi tu es son muy más pero como cuando todos todas cada no ya tan hay había era este esta ese esa él ella yo tú hoy allí después antes también entre'.split(' '));
+
+/* ---------- actividades de 2.º ---------- */
+const BK={
+ oc:['[ca]sa','[que]so','[cu]na','[co]nejo','mos[qui]to','pa[que]te','ra[que]ta','[ca]ramelo','[cu]chara','bos[que]','e[qui]po','[co]meta','bar[ca]','má[qui]na','[qui]nce','[co]lumpio','[cu]bo','pe[que]ño','va[ca]','[ca]rta','pa[que]te','[qui]eto','ro[ca]','po[co]'],
+ og:['[ga]to','[go]ma','[gu]sano','[gui]tarra','ho[gue]ra','ju[gue]te','á[gui]la','man[gue]ra','[gui]so','[go]rro','[ga]fas','lechu[ga]','tortu[ga]','ami[go]','[gue]pardo','[gui]nda','[gu]sto','hormi[ga]','la[go]','[gui]santes','[gu]antes'.replace('[gu]antes','[gua]ntes')].filter(w=>!w.includes('[gua]')),
+ or:['pe[rr]o','pe[r]a','to[rr]e','ca[r]a','ca[rr]o','ca[r]o','bu[rr]o','lo[r]o','go[rr]a','to[r]o','tie[rr]a','ma[r]iposa','zo[rr]o','co[r]ona','pa[rr]illa','pe[r]ejil','ba[rr]o','ama[r]illo','te[rr]ible','mo[r]eno'],
+ omn:['ca[m]po','ca[n]ción','so[m]brero','ma[n]zana','ta[m]bor','pi[n]tura','li[m]pio','ve[n]tana','ho[m]bre','bo[m]bero','ce[n]tro','lá[m]para','e[m]pujar','co[n]tento','ta[m]bién','ca[m]peón','a[m]bulancia','pa[n]talón','ti[m]bre','e[n]fermo'],
+ cls:[['casa','N'],['perro','N'],['mesa','N'],['árbol','N'],['niña','N'],['flor','N'],['libro','N'],['pelota','N'],['ventana','N'],['alto','A'],['rojo','A'],['feliz','A'],['grande','A'],['rápido','A'],['suave','A'],['bonita','A'],['frío','A'],['pequeño','A'],['correr','V'],['saltar','V'],['comer','V'],['leer','V'],['cantar','V'],['jugar','V'],['dormir','V'],['pintar','V'],['escribir','V']],
+ gen:[['niño','niña'],['gato','gata'],['profesor','profesora'],['león','leona'],['abuelo','abuela'],['perro','perra'],['rey','reina'],['padre','madre'],['tío','tía'],['hermano','hermana'],['gallo','gallina'],['toro','vaca'],['caballo','yegua'],['actor','actriz'],['pintor','pintora'],['oso','osa'],['vecino','vecina'],['príncipe','princesa']],
+ num:[['flor','flores'],['mesa','mesas'],['lápiz','lápices'],['pez','peces'],['árbol','árboles'],['camión','camiones'],['casa','casas'],['ratón','ratones'],['luz','luces'],['reloj','relojes'],['sofá','sofás'],['niño','niños'],['pared','paredes'],['león','leones'],['nariz','narices'],['libro','libros']],
+ art:[['gatos','los'],['mesa','la'],['sol','el'],['flores','las'],['niño','el'],['ventanas','las'],['libros','los'],['luna','la'],['coche','el'],['casas','las'],['árboles','los'],['silla','la'],['perro','el'],['mochilas','las'],['zapatos','los'],['nube','la'],['tren','el'],['estrellas','las'],['lápices','los'],['playa','la']],
+ sin:[['contento','alegre'],['rápido','veloz'],['bonito','precioso'],['hablar','charlar'],['empezar','comenzar'],['cara','rostro'],['enfadado','furioso'],['coche','automóvil'],['mirar','observar'],['andar','caminar'],['colegio','escuela'],['enorme','gigante'],['delgado','flaco'],['regalo','obsequio'],['tirar','lanzar'],['asustado','miedoso']],
+ ant:[['alto','bajo'],['grande','pequeño'],['frío','caliente'],['día','noche'],['abrir','cerrar'],['subir','bajar'],['rápido','lento'],['limpio','sucio'],['alegre','triste'],['lleno','vacío'],['encender','apagar'],['ordenado','desordenado'],['feliz','infeliz'],['hacer','deshacer'],['posible','imposible'],['dentro','fuera'],['mucho','poco'],['entrar','salir']],
+ sig:[['Cómo te llamas','?'],['Qué bonito es tu perro','!'],['Dónde vives','?'],['Qué frío hace hoy','!'],['Cuántos años tienes','?'],['Me encanta el helado','!'],['Quieres jugar conmigo','?'],['Feliz cumpleaños','!'],['A qué hora sales del cole','?'],['Cuidado con el escalón','!'],['Por qué lloras','?'],['Qué susto me has dado','!'],['Te gusta el chocolate','?'],['Hemos ganado el partido','!'],['Quién ha llamado a la puerta','?'],['Qué rico está el bizcocho','!']],
+ sil:[['mesa','me-sa'],['pelota','pe-lo-ta'],['mariposa','ma-ri-po-sa'],['chocolate','cho-co-la-te'],['sol','sol'],['flor','flor'],['tortuga','tor-tu-ga'],['elefante','e-le-fan-te'],['caracol','ca-ra-col'],['zapato','za-pa-to'],['ventana','ven-ta-na'],['luna','lu-na'],['bicicleta','bi-ci-cle-ta'],['tren','tren'],['árbol','ár-bol'],['castillo','cas-ti-llo'],['helado','he-la-do'],['dinosaurio','di-no-sau-rio'],['camiseta','ca-mi-se-ta'],['pan','pan'],['lápiz','lá-piz'],['pirata','pi-ra-ta']]
+};
+const gapWord=w=>{const m=w.match(/^(.*)\[(.+)\](.*)$/);return{a:m[1],g:m[2],b:m[3]}};
+function boxesFor(ws,c,maxW,sol){
+  const k=c*0.62;let wd=ws.map(w=>Math.max(c*2.6,w.length*k*1.9+c*1.3));const tot=wd.reduce((a,b)=>a+b,0)+2*(ws.length-1);
+  if(tot>maxW){const f=(maxW-2*(ws.length-1))/(tot-2*(ws.length-1));wd=wd.map(x=>x*f)}
+  return `<div class="wbs">${ws.map((w,i)=>`<div class="wb" style="width:${wd[i].toFixed(1)}mm;--c:${c}mm"><i></i><i></i><i></i>${sol?`<span class="z cv"><span>${cv(w)}</span></span>`:''}</div>`).join('')}</div>`}
+let USED=new Set();
+const cand=(x,a,b)=>{for(const [lo,hi] of [[a,b],[a,b+2],[3,11],[2,14]]){const c=x.sents.filter(s=>{const n=words(s).length;return n>=lo&&n<=hi});if(c.length)return c}return x.sents};
+const take=(c,k)=>{const r=[...shuf(c.filter(s=>!USED.has(s))),...shuf(c.filter(s=>USED.has(s)))].slice(0,k);r.forEach(s=>USED.add(s));return r};
+const A2={
+ separa:{n:'Separa las palabras (del texto)',g(x,big){const k=[1,2,3][big];const sel=take(cand(x,3,7),k);
+   return en(x.n,'Separa las palabras de cada oración y escríbelas en los recuadros.')+sel.map(s=>`<div class="gl cv">${cv(s.replace(/\s+/g,''))}</div>${boxesFor(words(s),x.c,180,1)}`).join('<div style="height:1mm"></div>')}},
+ mayus:{n:'Corrige las mayúsculas (del texto)',g(x,big){const np=x.np||[];let ss=cand(x,3,10);ss=shuf(ss);ss.sort((a,b)=>(USED.has(a)?1:0)-(USED.has(b)?1:0)||(np.some(p=>b.includes(p))?1:0)-(np.some(p=>a.includes(p))?1:0));const k=[1,2,3][big];ss=ss.slice(0,k);ss.forEach(s=>USED.add(s));
+   return en(x.n,'Escribe cada oración con las mayúsculas en su sitio.')+ss.map(s=>`<div class="gl cv" style="border:0">${cv(s.toLowerCase())}</div>${pauta(185,s)}`).join('')}},
+ ordena:{n:'Ordena las palabras (del texto)',g(x,big){const np=x.np||[];const k=[1,2,3][big];const ss=take(cand(x,4,7),k);
+   return en(x.n,'Ordena las palabras y escribe la oración.')+ss.map(s=>{let w=words(s);if(!np.some(p=>p.split(' ')[0]===w[0]))w[0]=w[0].toLowerCase();w=pw(s,w);let sh=shuf(w);for(let t=0;t<9&&sh.join()===w.join();t++)sh=shuf(w);return `<div class="chips cv">${sh.map(p=>`<span>${cv(p)}</span>`).join('')}</div>${pauta(185,s)}`}).join('')}},
+ alfa:{n:'Orden alfabético (del texto)',g(x,big){const np=new Set((x.np||[]).flatMap(p=>p.split(' ')));const seen=new Set();const ws=shuf([...new Set(words(x.text).filter(w=>w.length>=4&&!np.has(w)).map(w=>w.toLowerCase()).filter(w=>!STOP.has(w)))]).filter(w=>{const f=w[0];if(seen.has(f))return false;seen.add(f);return true}).slice(0,[4,5,6][big]);const so=ws.slice().sort((a,b)=>a.localeCompare(b,'es'));
+   return en(x.n,'Escribe estas palabras del texto en orden alfabético.')+`<div class="chips cv">${ws.map(w=>`<span>${cv(w)}</span>`).join('')}</div><div class="gx" style="grid-template-columns:repeat(${ws.length>5?3:5},1fr);margin-top:1mm">${so.map((w,i)=>`<div class="it"><b class="pr" style="font-size:10pt">${i+1}.</b><span class="lnw cv">${z(cv(w))}</span></div>`).join('')}</div>`}},
+ propios:{n:'Nombres propios (del texto)',g(x,big){const np=x.np||[];
+   return en(x.n,'Busca en el texto los nombres propios y escríbelos.')+pauta(185,np.join(', '))+(big===2?`<div class="en"><span class="nm" style="border:0">✎</span><div class="et cv">${cv('Escribe una oración con uno de ellos.')}</div></div>`+pauta(185)+pauta(185):'')}},
+ ortoc:{n:'Ortografía: ca, co, cu, que, qui',g(x,big){return gapAct(x,big,BK.oc,'Completa con ca, co, cu, que o qui.')}},
+ ortog:{n:'Ortografía: ga, go, gu, gue, gui',g(x,big){return gapAct(x,big,BK.og,'Completa con ga, go, gu, gue o gui.')}},
+ ortor:{n:'Ortografía: r o rr',g(x,big){return gapAct(x,big,BK.or,'Completa con r o rr.')}},
+ ortomn:{n:'Ortografía: m antes de p y b',g(x,big){const it=shuf(BK.omn).slice(0,[2,4,6][big]);
+   return en(x.n,'Completa con m o n y copia la palabra. Antes de p y b, siempre m.')+`<div class="gx" style="grid-template-columns:1fr 1fr;column-gap:8mm;row-gap:3mm">${it.map(w=>{const g=gapWord(w);return `<div class="it" style="gap:2mm"><span style="min-width:30mm;display:flex;align-items:center;gap:1mm"><span class="cv">${cv(g.a)}</span>${bx(g.g,'s')}<span class="cv">${cv(g.b)}</span></span>${pauta(52,g.a+g.g+g.b)}</div>`}).join('')}</div>`}},
+ clasif:{n:'Nombre, adjetivo o verbo',g(x,big){const sel=['N','A','V'].flatMap(t=>shuf(BK.cls.filter(c=>c[1]===t)).slice(0,[2,3,4][big]));const ch=shuf(sel);const rows=[2,3,4][big];
+   const col=t=>sel.filter(c=>c[1]===t).map(c=>c[0]);const N=col('N'),A=col('A'),V=col('V');
+   return en(x.n,'Clasifica las palabras: ¿es un nombre, un adjetivo o un verbo?')+`<div class="chips cv">${ch.map(c=>`<span>${cv(c[0])}</span>`).join('')}</div><table class="tb" style="width:100%;table-layout:fixed"><tr><th>Nombre</th><th>Adjetivo</th><th>Verbo</th></tr>${Array.from({length:rows},(_,i)=>`<tr><td class="cv">${z(cv(N[i]||''))}</td><td class="cv">${z(cv(A[i]||''))}</td><td class="cv">${z(cv(V[i]||''))}</td></tr>`).join('')}</table>`}},
+ genero:{n:'Masculino y femenino',g(x,big){const it=shuf(BK.gen).slice(0,[2,4,6][big]);
+   return en(x.n,'Escribe el femenino de cada palabra.')+arrowList(it,'masculino','femenino')}},
+ numero:{n:'Singular y plural',g(x,big){const it=shuf(BK.num).slice(0,[2,4,6][big]);
+   return en(x.n,'Escribe el plural de cada palabra.')+arrowList(it,'singular','plural')}},
+ articulo:{n:'Artículos: el, la… y un, una…',g(x,big){const k=[1,2,4][big];const it=shuf(BK.art);const L=it.slice(0,k),Rr=it.slice(k,2*k);const IN={el:'un',la:'una',los:'unos',las:'unas'};
+   const col=(t,ls,f)=>`<div style="display:flex;flex-direction:column;gap:2mm"><div style="font:700 10pt Andika,sans-serif;text-align:center;background:#f6f1e7;border-radius:2mm;padding:1mm">${t}</div>${ls.map(([w,a])=>`<div class="it" style="gap:3mm;justify-content:center">${bx(f(a))}<span class="cv" style="min-width:28mm">${cv(w)}</span></div>`).join('')}</div>`;
+   return en(x.n,'Escribe el artículo que corresponde en cada columna.')+`<div class="gx" style="grid-template-columns:1fr 1fr;column-gap:12mm;align-items:start">${col('el · la · los · las',L,a=>a)}${col('un · una · unos · unas',Rr,a=>IN[a])}</div>`}},
+ sinon:{n:'Sinónimos (une)',g(x,big){return uneAct(x,big,BK.sin,'Une con una línea cada palabra con su sinónimo (significa lo mismo).')}},
+ anton:{n:'Antónimos (une)',g(x,big){return uneAct(x,big,BK.ant,'Une con una línea cada palabra con su antónimo (significa lo contrario).')}},
+ signos:{n:'Signos ¿? y ¡!',g(x,big){const it=shuf(BK.sig).slice(0,[2,3,5][big]);
+   return en(x.n,'Pon los signos de interrogación ¿? o de exclamación ¡!')+`<div class="gx" style="grid-template-columns:1fr">${it.map(([s,t])=>`<div class="it">${bx(t==='?'?'¿':'¡','s')}<span class="cv" style="font-size:13pt">${cv(s)}</span>${bx(t,'s')}</div>`).join('')}</div>`}},
+ silabas:{n:'Separa en sílabas',g(x,big){const it=shuf(BK.sil.filter(s=>s[1].includes('-'))).slice(0,[2,4,6][big]);
+   return en(x.n,'Separa en sílabas y escribe cuántas tiene.')+`<div style="display:flex;flex-wrap:wrap;gap:1.6mm 9mm">${it.map(([w,s])=>{const p=s.split('-');return `<div class="it" style="gap:2mm"><span class="cv" style="min-width:26mm">${cv(w)}</span>${p.map(q=>bx(q)).join('')}<span style="font-size:9pt;margin-left:1mm">nº</span>${bx(p.length,'s')}</div>`}).join('')}</div>`}},
+ libre:{n:'Actividad libre (la escribes tú)',g(x,big){return `<div class="en"><span class="nm">${x.n}</span><div class="et cv" contenteditable="true" spellcheck="false" style="min-height:6mm"></div></div>`+pauta(185)+pauta(185)+(big?pauta(185):'')}}
+};
+function gapAct(x,big,bank,t){const it=shuf([...new Set(bank)]).slice(0,[3,6,9][big]);
+  return en(x.n,t)+`<div class="gx" style="grid-template-columns:repeat(3,1fr)">${it.map(w=>{const g=gapWord(w);return `<div class="it"><span class="cv">${cv(g.a)}</span>${bx(g.g)}<span class="cv">${cv(g.b)}</span></div>`}).join('')}</div>`}
+function arrowList(it,h1,h2){const hd=`<div class="it" style="font-size:9.5pt;color:#6b6459;gap:2mm"><span style="min-width:26mm">${h1}</span><span style="width:8mm"></span><span>${h2}</span></div>`;
+  return `<div class="gx" style="grid-template-columns:1fr 1fr;column-gap:10mm;row-gap:3mm">${hd+hd}${it.map(([a,b])=>`<div class="it" style="gap:2mm"><span class="cv" style="min-width:26mm">${cv(a)}</span><b style="width:8mm;text-align:center">→</b>${pauta(48,b)}</div>`).join('')}</div>`}
+function pairTable(it,h1,h2,big){return `<table class="tb" style="width:100%;table-layout:fixed"><tr><th>${h1}</th><th>${h2}</th><th>${h1}</th><th>${h2}</th></tr>${Array.from({length:Math.ceil(it.length/2)},(_,r)=>`<tr>${it.slice(r*2,r*2+2).map(([a,b])=>{const f=Math.random()<.5;return `<td class="cv">${f?cv(a):z(cv(a))}</td><td class="cv">${f?z(cv(b)):cv(b)}</td>`}).join('')}</tr>`).join('')}</table>`}
+function uneAct(x,big,bank,t){const it=shuf(bank).slice(0,[2,3,5][big]);const right=shuf(it.map(p=>p[1]));const dot='<span style="width:2.2mm;height:2.2mm;border-radius:50%;background:#1b1a17;flex:none"></span>';
+  const L=`<div style="display:grid;grid-template-columns:auto 22mm auto;row-gap:3.2mm;align-items:center;justify-content:start">${it.map((p,i)=>`<div class="it" style="justify-content:flex-end;gap:2mm"><span class="cv">${cv(p[0])}</span>${dot}</div><div style="font-size:8pt;text-align:center">${z(cv(p[1]))}</div><div class="it" style="gap:2mm">${dot}<span class="cv">${cv(right[i])}</span></div>`).join('')}</div>`;
+  return en(x.n,t)+`<div style="display:flex;gap:8mm;align-items:flex-start"><div style="flex:none">${L}</div><div style="flex:1;display:flex;flex-direction:column;gap:1.5mm"><div class="cv" style="font-size:11.5pt">${cv('Inventa una oración con una de estas palabras.')}</div>${pauta(88)}${big>0?pauta(88):''}</div></div>`}
+
+/* ---------- actividades de at. diversidad ---------- */
+const LOOK={b:'dp',d:'bp',p:'bd',m:'n',n:'mu',u:'n',l:'t',t:'l',a:'oe',o:'a',e:'a',i:'l',s:'z',f:'t',c:'o',r:'n',v:'b',ñ:'n',j:'i',g:'q',h:'n',z:'s',ll:'l'};
+function similar(w){const V='aeiou';const lets=[...ALLOW].filter(u=>u.length===1&&u!=='R'&&u!=='yn');const ok=ch=>V.includes(ch)||lets.includes(ch);const out=new Set();
+  for(let i=0;i<w.length;i++){const c=w[i];for(const r of (LOOK[c]||'')){if(ok(r))out.add(w.slice(0,i)+r+w.slice(i+1))}}
+  for(let t=0;t<40&&out.size<3;t++){const i=R(0,w.length-1),c=w[i];const pool=[...V,...lets].filter(p=>p!==c&&V.includes(c)===V.includes(p));if(pool.length)out.add(w.slice(0,i)+pick(pool)+w.slice(i+1))}
+  out.delete(w);return shuf([...out]).slice(0,3)}
+const AD={
+ copia:{n:'Copia la frase',g(x,big){const ss=shuf(x.sents).slice(0,[1,2,3][big]);return en(x.n,'Lee y copia la frase.')+ss.map(s=>`<div class="gl cv" style="border:0">${cv(s)}</div>${pauta(185,s)}`).join('')}},
+ letra:{n:'La letra que falta',g(x,big){const ws=shuf([...new Set(x.sents.flatMap(words).filter(w=>w.length>=3))]).slice(0,[3,6,8][big]);
+   return en(x.n,'Escribe la letra que falta.')+`<div class="gx" style="grid-template-columns:repeat(${[2,3,4][big]},1fr)">${ws.map(w=>{const i=R(0,w.length-1);return `<div class="it"><span class="cv">${cv(w.slice(0,i))}</span>${bx(w[i],'s')}<span class="cv">${cv(w.slice(i+1))}</span></div>`}).join('')}</div>`}},
+ igual:{n:'Rodea la palabra igual',g(x,big){const ws=shuf([...new Set(x.sents.flatMap(words).filter(w=>w.length>=3&&w===w.toLowerCase()))]).slice(0,[2,3,4][big]);
+   return en(x.n,'Rodea la palabra que es igual que la del recuadro.')+ws.map(w=>{const o=shuf([w,...similar(w)]);return `<div class="it" style="gap:4mm"><span class="cv" style="display:inline-flex;align-items:center;justify-content:center;min-width:24mm;padding:1mm 3mm;border:.4mm solid #1b1a17;border-radius:1.6mm;line-height:1.5;white-space:nowrap"><span>${cv(w)}</span></span>${o.map(v=>`<span class="cv" style="padding:.5mm 2.5mm;border-radius:4mm;${v===w?'':''}"${v===w?' data-ok':''}>${v===w?`<span class="okw">${cv(v)}</span>`:cv(v)}</span>`).join('')}</div>`}).join('')}},
+ ordena:{n:'Ordena las palabras',g(x,big){const ss=shuf(x.sents.filter(s=>words(s).length>=3)).slice(0,[1,2,3][big]);
+   return en(x.n,'Ordena las palabras y escribe la frase.')+ss.map(s=>{const w=pw(s,words(s));let sh=shuf(w);for(let t=0;t<9&&sh.join()===w.join();t++)sh=shuf(w);return `<div class="chips cv">${sh.map(p=>`<span>${cv(p)}</span>`).join('')}</div>${pauta(185,s)}`}).join('')}},
+ separa:{n:'Separa las palabras',g(x,big){const ss=shuf(x.sents.filter(s=>words(s).length>=2&&words(s).length<=6)).slice(0,[1,2,3][big]);
+   return en(x.n,'Separa las palabras y escríbelas en los recuadros.')+ss.map(s=>`<div class="gl cv">${cv(s.replace(/\s+/g,''))}</div>${boxesFor(words(s),x.c,180,1)}`).join('<div style="height:1mm"></div>')}},
+ dibuja:{n:'Lee y dibuja',g(x){const s=pick(x.sents);return en(x.n,'Lee y dibuja.')+`<div class="gl cv" style="border:0">${cv(s)}</div><div style="flex:1;min-height:20mm;border:.4mm dashed #8d8577;border-radius:3mm"></div>`}}
+};
+
+/* ---------- estado ---------- */
+const S={lv:'2',tx:0,q:null,acts:[null,null,null],ad:null,adq:null,dacts:[null,null,null]};
+const ACT2_DEF=['separa','mayus','ortoc'],AD_DEF=['copia','letra',''];
+const ADL=UNITS.map(u=>u[0]);
+function pickQ(){USED=new Set();const T=TX[S.tx];const mk=(q,k)=>({q:q[0],k,o:shuf(q.slice(1).map((t,i)=>({t,ok:i===0})))});
+  S.q={l:shuf(T.l).slice(0,2).map(q=>mk(q,'literal')),i:shuf(T.i).slice(0,2).map(q=>mk(q,'inferencial')),c:pick(T.c)}}
+function ctx2(n){const T=TX[S.tx];return{n,text:T.x,sents:sentsOf(T.x),np:T.np,c:4}}
+function genAct(i){const id=$('#a'+i).value;if(!id){S.acts[i]=null;return}const big=[0,1,2].filter(k=>$('#a'+k).value).length<3?2:1;S.acts[i]={id,h:null,big}}
+function genD(i){const id=$('#d'+i).value;if(!id){S.dacts[i]=null;return}const big=([0,1,2].filter(k=>$('#d'+k).value).length<3||opt('qq')==='0')?2:1;S.dacts[i]={id,h:null,big}}
+/* ---------- render ---------- */
+const head=(t,week)=>`<div class="head"><h2>${t}</h2><div class="fld"><i>Nombre:</i><u></u></div><div class="fld"><i>Nº:</i><u></u></div><span class="tag">Soluciones</span>${week?'<div class="fld fw"><i>Semana:</i><u class="wk"></u></div>':''}</div>`;
+const FOOT='<div class="foot">Elena Velasco Fernández de Bobadilla · Con Ceras o Maderas · @con_ceras_o_maderas · CC BY-NC-SA 4.0</div>';
+function paras(x){return x.split('\n').map(p=>`<p>${cv(p)}</p>`).join('')}
+function renderS1(){
+  const s1=$('#s1');const ad=S.lv==='ad';s1.classList.toggle('ad',ad);s1.classList.toggle('imp',opt('lt')==='i');
+  let title,body;
+  if(ad){if(!S.ad){s1.innerHTML=head('Lectura',1)+'<p style="font-size:13pt;margin:20mm 0;text-align:center">Marca al menos una consonante y pulsa «Texto nuevo».</p>'+FOOT;return}
+    title=S.ad.title;body=S.ad.sents.map(s=>`<p>${cv(s.s)}</p>`).join('');s1.style.setProperty('--tz',opt('fz')==='2'?'27pt':'22pt')}
+  else{const T=TX[S.tx];title=T.t;body=paras(T.x)}
+  const f=opt('lt')==='i'?'rd':'cv';
+  s1.innerHTML=head('Lectura',1)+`<div class="tt ${f}" contenteditable="true" spellcheck="false">${cv(title)}</div><div class="txt ${f}" contenteditable="true" spellcheck="false">${body}</div><div class="leido">He leído el texto: <span></span><span></span><span></span></div><div class="dib">Dibuja lo que más te ha gustado.</div>`+FOOT;
+  wk();
+  if(!ad){const t=s1.querySelector('.txt'),d=s1.querySelector('.dib');let fs=15;t.style.fontSize=fs+'pt';const mm=()=>d.getBoundingClientRect().height/s1.getBoundingClientRect().width*210;
+    while(fs<18&&mm()>105){fs+=.5;t.style.fontSize=fs+'pt'}}
+}
+function qHtml(q,n,test){
+  const k=`<span class="z qk">${q.k}</span>`;
+  if(test)return `<div class="q"><span class="nm">${n}</span><div class="qb"><div class="qt cv" contenteditable="true" spellcheck="false">${cv(q.q)}${k}</div><div class="opts">${q.o.map((o,i)=>`<span class="o${o.ok?' ok':''}"><b>${'abc'[i]})</b><span class="cv">${cv(o.t)}</span></span>`).join('')}</div></div></div>`;
+  const ok=q.o.find(o=>o.ok).t;return `<div class="q"><span class="nm">${n}</span><div class="qb"><div class="qt cv" contenteditable="true" spellcheck="false">${cv(q.q)}${k}</div>${pauta(176,ok.charAt(0).toUpperCase()+ok.slice(1)+'.')}</div></div>`}
+function renderS2(){
+  const s2=$('#s2');const ad=S.lv==='ad';s2.classList.toggle('ad',ad);
+  let h=head(ad?'Comprensión':'Comprensión y lengua',0);let n=1;
+  if(!ad){CAR=4;
+    const tl=opt('ql')==='t',ti=opt('qi')==='t';
+    h+=`<div class="blk" style="--c:#2f6fdf;flex:none"><div class="bt">Comprensión lectora<button class="rg" data-rq aria-label="Otras preguntas">↻</button></div>`+
+      ((tl||ti)?`<div class="ins cv">${cv('Rodea la respuesta correcta.')}</div>`:'')+S.q.l.map(q=>qHtml(q,n++,tl)).join('')+S.q.i.map(q=>qHtml(q,n++,ti)).join('')+
+      `<div class="q"><span class="nm">${n++}</span><div class="qb"><div class="qt cv" contenteditable="true" spellcheck="false">${cv(S.q.c)}<span class="z qk">crítica</span></div>${pauta(176)}${pauta(176)}</div></div></div>`;
+    const cols=['#e39b00','#2f9a5a','#8a4fbf'];
+    h+='<div class="acts2">'+S.acts.map((a,i)=>{if(!a)return'';if(!a.h)a.h=A2[a.id].g({...ctx2(n),n},a.big);n++;return `<div class="blk" data-a="${i}" style="--c:${cols[i]}"><button class="rg" data-ra="${i}" aria-label="Otra versión" style="position:absolute;right:2mm;top:2mm">↻</button>${a.h}</div>`}).join('')+'</div>';
+  }else{CAR=+opt('cr');
+    if(!S.ad){s2.innerHTML=h+FOOT;fit();return}
+    const x={sents:S.ad.sents.map(s=>s.s),c:CAR};
+    if(opt('qq')==='1'){if(!S.adq)S.adq=adQuestions();h+=`<div class="blk" style="border:0;padding:0;flex:none"><div class="bt">Comprensión lectora<button class="rg" data-rq aria-label="Otras preguntas">↻</button></div>`+S.adq.map((q,i)=>(i===0||S.adq[i-1].t!==q.t?`<div class="ins cv">${cv(q.t==='vf'?'Rodea ✓ si es verdad y ✗ si no lo es.':'Rodea la palabra que falta.')}</div>`:'')+`<div class="qbox">${q.html(n++)}</div>`).join('')+'</div>'}
+    const cols=['#e39b00','#2f6fdf','#8a4fbf'];
+    h+='<div class="acts2">'+S.dacts.map((a,i)=>{if(!a)return'';if(!a.h)a.h=AD[a.id].g({...x,n},a.big);n++;return `<div class="blk" data-d="${i}" style="--c:${cols[i]}"><button class="rg" data-rd="${i}" aria-label="Otra versión" style="position:absolute;right:2mm;top:2mm">↻</button>${a.h}</div>`}).join('')+'</div>';
+  }
+  s2.innerHTML=h+FOOT;
+  wk();fit();applySol($('#c-sol').checked);shrink();
+}
+function shrink(){const c=$('#s2 .acts2');if(!c)return;const bl=[...c.querySelectorAll('.blk')];
+  const over=c.scrollHeight>c.clientHeight+2||bl.some(b=>b.scrollHeight>b.clientHeight+2);if(!over)return;
+  const cand=bl.map(b=>{const isA=b.dataset.a!=null;return{a:(isA?S.acts:S.dacts)[+(isA?b.dataset.a:b.dataset.d)],h:b.scrollHeight}}).filter(o=>o.a&&o.a.big>0).sort((p,q)=>q.a.big-p.a.big||q.h-p.h);
+  if(cand.length){cand[0].a.big--;cand[0].a.h=null;renderS2()}}
+function adQuestions(){
+  const ss=S.ad.sents.filter(s=>s.sl&&s.sl.length);const out=[];
+  const vf=shuf(ss).slice(0,3);
+  vf.forEach(s=>{let txt=s.s,ok=true;if(Math.random()<.5){for(const [cat,w] of shuf(s.sl)){const al=altOf(cat,w);if(al.length){txt=s.s.replace(reW(w),(m,p)=>p+pick(al));ok=txt===s.s;break}}}
+    out.push({t:"vf",html:n=>`<div class="q"><span class="nm">${n}</span><div class="qb" style="flex-direction:row;align-items:center;gap:4mm"><div class="qt cv" style="flex:1">${cv(txt)}</div><span class="cir${ok?' ok':''}">✓</span><span class="cir${ok?'':' ok'}">✗</span></div></div>`})});
+  const cm=shuf(ss.filter(s=>!vf.includes(s))).concat(shuf(vf)).slice(0,2);
+  cm.forEach(s=>{for(const [cat,w] of shuf(s.sl)){const al=shuf(altOf(cat,w)).slice(0,2);if(al.length<1)continue;const gap=s.s.replace(reW(w),(m,p)=>p+'＿＿＿');const o=shuf([{t:w,ok:true},...al.map(t=>({t,ok:false}))]);
+    out.push({t:"cm",html:n=>`<div class="q"><span class="nm">${n}</span><div class="qb"><div class="qt cv">${cv(gap).replace('＿＿＿','<span style="display:inline-block;width:22mm;border-bottom:.4mm solid #1b1a17"></span>')}</div><div class="opts">${o.map((p,i)=>`<span class="o${p.ok?' ok':''}"><b>${'abc'[i]})</b><span class="cv">${cv(p.t)}</span></span>`).join('')}</div></div></div>`});break}});
+  return out}
+function wk(){const v=$('#i-week').value;document.querySelectorAll('.wk').forEach(u=>u.textContent=v)}
+function fit(){document.querySelectorAll('.fit').forEach(f=>{const s=f.querySelector('.sheet');if(s.classList.contains('cap'))return;
+  s.style.transform='none';const k=Math.min(1,f.clientWidth/s.offsetWidth);s.style.transform=`scale(${k})`;f.style.height=(s.offsetHeight*k)+'px'})}
+function renderAll(){renderS1();renderS2();applySol($('#c-sol').checked)}
+function applySol(on){document.querySelectorAll('.sheet').forEach(s=>s.classList.toggle('show-sol',on));document.querySelectorAll('.okw').forEach(e=>e.parentNode.style.cssText=on?'padding:.5mm 2.5mm;border-radius:4mm;border:.4mm solid #d8452b;color:#d8452b;background:#fde4dc':'padding:.5mm 2.5mm;border-radius:4mm')}
+/* ---------- texto AD ---------- */
+function newAD(){ALLOW=new Set([...document.querySelectorAll('input[name=let]:checked')].map(e=>e.value));
+  const st=genStory(+opt('nf'));S.ad=st&&st.sents.length?st:null;S.adq=null;[0,1,2].forEach(genD);
+  if(!S.ad)say('Con estas letras no sale ninguna frase. Marca alguna consonante más.');else if(S.ad.sents.length<+opt('nf'))say(`Con estas letras solo salen ${S.ad.sents.length} frases distintas.`);else say('')}
+/* ---------- interfaz ---------- */
+const say=t=>{$('#msg').textContent=t};
+function buildUI(){
+  $('#tx').innerHTML=TX.map((t,i)=>`<option value="${i}">${i+1}. ${t.t}</option>`).join('');
+  const o2='<option value="">— Ninguna —</option>'+Object.entries(A2).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
+  [0,1,2].forEach(i=>{$('#a'+i).innerHTML=o2;$('#a'+i).value=ACT2_DEF[i]});
+  const od='<option value="">— Ninguna —</option>'+Object.entries(AD).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
+  [0,1,2].forEach(i=>{$('#d'+i).innerHTML=od;$('#d'+i).value=AD_DEF[i]});
+  $('#lets').innerHTML='<label><span class="vw">a e i o u</span></label>'+UNITS.map(([v,l])=>`<label><input type="checkbox" name="let" value="${v}"${['l','m','s','p'].includes(v)?' checked':''}><span>${l}</span></label>`).join('');
+}
+function save(){try{const o={lv:opt('lv'),tx:S.tx,ql:opt('ql'),qi:opt('qi'),a:[0,1,2].map(i=>$('#a'+i).value),d:[0,1,2].map(i=>$('#d'+i).value),lets:[...document.querySelectorAll('input[name=let]:checked')].map(e=>e.value),nf:opt('nf'),fz:opt('fz'),cr:opt('cr'),qq:opt('qq'),lt:opt('lt'),sol:$('#c-solpdf').checked};localStorage.setItem('fsl-opts',JSON.stringify(o))}catch(e){}}
+function load(){try{const o=JSON.parse(localStorage.getItem('fsl-opts')||'null');if(!o)return;
+  ['lv','ql','qi','nf','fz','cr','qq','lt'].forEach(n=>{const el=document.querySelector(`input[name=${n}][value="${o[n]}"]`);if(el)el.checked=true});
+  if(o.tx!=null&&TX[o.tx]){S.tx=o.tx;$('#tx').value=o.tx}
+  if(o.a)o.a.forEach((v,i)=>{if([...$('#a'+i).options].some(x=>x.value===v))$('#a'+i).value=v});
+  if(o.d)o.d.forEach((v,i)=>{if([...$('#d'+i).options].some(x=>x.value===v))$('#d'+i).value=v});
+  if(o.lets)document.querySelectorAll('input[name=let]').forEach(e=>e.checked=o.lets.includes(e.value));
+  if('sol' in o)$('#c-solpdf').checked=o.sol}catch(e){}}
+function setLv(){const ad=opt('lv')==='ad';S.lv=ad?'ad':'2';$('#p2').hidden=ad;$('#pad').hidden=!ad}
+
+const dlP=(window.claude&&typeof window.claude.use==='function')?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);
+async function snap(s,withSol){
+  s.classList.toggle('show-sol',withSol);applySol(withSol);
+  const c=await html2canvas(s,{scale:3,backgroundColor:'#ffffff',useCORS:true,logging:false,width:s.offsetWidth,height:s.offsetHeight,windowWidth:s.offsetWidth+40,
+    ignoreElements:el=>el.classList&&el.classList.contains('rg')});
+  return c.toDataURL('image/jpeg',.92);
+}
+async function makePdf(){
+  if(!window.html2canvas||!window.jspdf){say('No se ha podido cargar el generador de PDF. Revisa la conexión y vuelve a intentarlo.');return}
+  const b=$('#b-pdf'),sh=[$('#s1'),$('#s2')];const was=$('#c-sol').checked;
+  b.disabled=true;say('Preparando el PDF…');
+  try{
+    if(document.fonts)await document.fonts.ready;
+    if(document.activeElement)document.activeElement.blur();
+    sh.forEach(s=>{s.classList.add('cap');s.style.transform='none'});
+    const pdf=new window.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:'a4'});let first=true;
+    const add=async(s,sol)=>{if(!first)pdf.addPage('a4','portrait');first=false;pdf.addImage(await snap(s,sol),'JPEG',0,0,210,296)};
+    for(const s of sh)await add(s,false);
+    if($('#c-solpdf').checked)await add($('#s2'),true);
+    const name=S.lv==='ad'?'ficha-lengua-letras.pdf':'ficha-semanal-lengua.pdf';
+    const dl=await Promise.race([dlP,new Promise(r=>setTimeout(()=>r(null),1500))]);
+    if(dl){
+      try{await dl.save({filename:name,data:pdf.output('blob')});say('PDF listo.')}
+      catch(e){say(e&&e.code==='declined'?'Descarga cancelada.':e&&e.code==='host_unavailable'?'Esta app no puede guardar archivos: abre la página en el navegador o en el ordenador.':'No se pudo guardar el PDF. Vuelve a intentarlo.')}
+    }else{pdf.save(name);say('PDF listo.')}
+  }catch(e){say('Algo falló al crear el PDF. Vuelve a intentarlo.')}
+  finally{document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('cap'));applySol(was);fit();b.disabled=false}
+}
+
+buildUI();load();setLv();
+S.tx=+$('#tx').value;pickQ();[0,1,2].forEach(genAct);newAD();renderAll();
+document.querySelectorAll('input[name=lv]').forEach(e=>e.addEventListener('change',()=>{setLv();save();renderAll()}));
+$('#tx').addEventListener('change',()=>{S.tx=+$('#tx').value;pickQ();[0,1,2].forEach(genAct);save();renderAll()});
+document.querySelectorAll('input[name=ql],input[name=qi],input[name=lt],input[name=fz]').forEach(e=>e.addEventListener('change',()=>{save();renderAll()}));
+document.querySelectorAll('input[name=cr],input[name=qq]').forEach(e=>e.addEventListener('change',()=>{save();[0,1,2].forEach(genD);renderAll()}));
+document.querySelectorAll('input[name=nf]').forEach(e=>e.addEventListener('change',()=>{save();newAD();renderAll()}));
+[0,1,2].forEach(i=>{$('#a'+i).addEventListener('change',()=>{[0,1,2].forEach(genAct);save();renderAll()});$('#d'+i).addEventListener('change',()=>{[0,1,2].forEach(genD);save();renderAll()})});
+$('#lets').addEventListener('change',()=>{save();newAD();renderAll()});
+$('#b-none').addEventListener('click',()=>{document.querySelectorAll('input[name=let]').forEach(e=>e.checked=false);save();newAD();renderAll()});
+$('#b-all').addEventListener('click',()=>{document.querySelectorAll('input[name=let]').forEach(e=>e.checked=true);save();newAD();renderAll()});
+$('#b-txt').addEventListener('click',()=>{newAD();renderAll()});
+$('#b-q').addEventListener('click',()=>{pickQ();renderAll()});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-ra],[data-rd],[data-rq]');if(!t)return;
+  if(t.hasAttribute('data-rq')){if(S.lv==='ad')S.adq=null;else pickQ()}
+  else if(t.hasAttribute('data-ra'))genAct(+t.dataset.ra);else genD(+t.dataset.rd);renderAll()});
+$('#i-week').addEventListener('input',wk);
+$('#b-pdf').addEventListener('click',makePdf);
+$('#b-print').addEventListener('click',()=>{try{window.print()}catch(e){}});
+$('#c-sol').addEventListener('change',e=>applySol(e.target.checked));
+$('#c-solpdf').addEventListener('change',save);
+const ro=new ResizeObserver(fit);ro.observe(document.body);
+window.addEventListener('beforeprint',()=>document.querySelectorAll('.sheet').forEach(s=>s.style.transform='none'));
+window.addEventListener('afterprint',fit);
+if(document.fonts)document.fonts.ready.then(()=>{[0,1,2].forEach(genAct);[0,1,2].forEach(genD);USED=new Set();renderAll()});
+}
+</script>
+</body>
+</html>
